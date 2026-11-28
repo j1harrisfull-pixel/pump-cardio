@@ -1,6 +1,6 @@
 # pc-v79: simpler moving of sessions between days. A tap on a day only ever opens it. Each Week row has a ... menu (and the
 # session screen has the same actions under Change session): Move to another day (a 7 day picker, swap with confirm, Undo),
-# Make this a rest day (Undo), Do a different session today (plan untouched), Reset week to plan. No Edit plan mode.
+# Make this a rest day (Undo), Do a different session (plan untouched; pc-v81: any open day, backup first in the list), Reset week to plan. No Edit plan mode.
 from playwright.sync_api import sync_playwright
 from lib import *
 MON="2026-11-23";TUE="2026-11-24";WED="2026-11-25";THU="2026-11-26";FRI="2026-11-27";SAT="2026-11-28";SUN="2026-11-29"
@@ -19,7 +19,7 @@ with sync_playwright() as pw:
     p.click(f'#wlist [data-d="{FRI}"]');p.wait_for_timeout(300)
     ok("tapping a day opens it and changes nothing",p.locator("#panel.open").count()==1 and not ls(p,"wo_plan") and not ls(p,"wo_daymap"));p.click("#close");p.wait_for_timeout(300)
     menu(p,FRI)
-    ok("the menu offers Move, Rest",p.locator('#dms [data-dm="move"]').count()==1 and p.locator('#dms [data-dm="rest"]').count()==1 and p.locator('#dms [data-dm="do"]').count()==0)
+    ok("the menu offers Move, Rest and (pc-v81, any day) Do a different session",p.locator('#dms [data-dm="move"]').count()==1 and p.locator('#dms [data-dm="rest"]').count()==1 and p.locator('#dms [data-dm="do"]').count()==1)
     p.click('#dms [data-dm="move"]');p.wait_for_timeout(250)
     st=p.evaluate("()=>[].map.call(document.querySelectorAll('#dms .dmrow'),function(b){return [b.dataset.t,b.disabled,b.querySelector('small').textContent]})")
     ok("the 7 day picker: past days and the day itself are disabled with a reason, today and later days can be chosen",len(st)==7 and [s[1] for s in st]==[True,True,True,False,True,False,False] and st[4][2]=="This is the day it is on." and st[0][2]=="That day is over.",st)
@@ -49,7 +49,7 @@ with sync_playwright() as pw:
     p.click("#toast .tact");p.wait_for_timeout(300);ok("and that has an Undo too",row(p,THU)=="Lower · Step-Up Staircase" and row(p,SAT)=="Rest day");c.close()
     # session screen: same actions under Change session
     c,p=tabs_app(b,THU,PLAN);p.click('#tabbar [data-tab="week"]');p.wait_for_timeout(250);p.click(f'#wlist [data-d="{FRI}"]');p.wait_for_timeout(350);p.click("#chg");p.wait_for_timeout(200)
-    ok("the session screen has Move to another day and Make this a rest day under Change session",p.locator("#mvb").is_visible() and p.locator("#rsb").is_visible() and p.locator("#dob").is_hidden() and p.locator("#rsb").inner_text()=="Make this a rest day")
+    ok("the session screen has Move to another day, Make this a rest day and Do a different session under Change session",p.locator("#mvb").is_visible() and p.locator("#rsb").is_visible() and p.locator("#dob").is_visible() and p.locator("#dob").inner_text()=="Do a different session" and p.locator("#rsb").inner_text()=="Make this a rest day")
     p.click("#mvb");p.wait_for_timeout(250);p.click(f'#dms [data-t="{SUN}"]');p.wait_for_timeout(250);p.click('#dms [data-dm="swap"]');p.wait_for_timeout(400)
     ok("moving from the session screen closes it and shows the Week list with the result",p.locator("#panel.open").count()==0 and row(p,SUN)=="Lower · Step-Up Staircase" and row(p,FRI)=="Landmark Walk + Hip Reset",(row(p,SUN),row(p,FRI)));c.close()
     # logged or started days can't move and show why
@@ -69,12 +69,12 @@ with sync_playwright() as pw:
     p.click('#home [data-hm="dif"]');p.wait_for_timeout(300)
     names=p.evaluate("()=>[].map.call(document.querySelectorAll('#dms [data-dm=pick] .wn'),function(e){return e.firstChild.textContent})")
     ok("it lists the other sessions of this week (not rest days, not today)",names==["Upper · Density Dash","Tempo Triple","Bell Circuit + Gentle Hills 5K","Landmark Walk + Hip Reset"],names)
-    p.click(f'#dms [data-dm=pick][data-id]:nth-child(2)');p.wait_for_timeout(350)
+    p.locator('#dms [data-dm=pick]').nth(1).click();p.wait_for_timeout(350)
     ok("today now shows that session; the plan is unchanged",bool((ls(p,"wo_do") or {}).get(FRI)),ls(p,"wo_do"))
     ok("Today says what it is instead of",p.locator("#ttl").inner_text()=="Tempo Triple" and "instead of Lower · Step-Up Staircase" in p.locator("#date").inner_text(),(p.locator("#ttl").inner_text(),p.locator("#date").inner_text()))
     p.click('#home [data-hm="dback"]');p.wait_for_timeout(300)
     ok("Back to the plan in one tap",not (ls(p,"wo_do") or {}) and p.locator("#ttl").inner_text()=="Lower · Step-Up Staircase")
-    p.click('#home [data-hm="dif"]');p.wait_for_timeout(250);p.click('#dms [data-dm=pick]:nth-child(1)');p.wait_for_timeout(350)
+    p.click('#home [data-hm="dif"]');p.wait_for_timeout(250);p.locator('#dms [data-dm=pick]').first.click();p.wait_for_timeout(350)
     p.click('#home [data-hm="start"]');p.wait_for_timeout(300);x=p.evaluate("()=>document.querySelector('.srow')&&document.querySelector('.srow').dataset.x")
     if x: tick(p,x,0)
     fin(p);p.wait_for_timeout(300)

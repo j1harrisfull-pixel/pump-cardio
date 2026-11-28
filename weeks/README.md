@@ -1,2 +1,2 @@
-# One JSON file per week, named by its Monday (2026-11-09.json). Format: docs/week-format.md, example: docs/week-sample.json.
-# scripts/build.sh inlines every *.json here; tests/test_v39.py validates them.
+# One JSON file per week, named by its Monday (2026-11-30.json). Schema: docs/week-schema.md, example: docs/week-sample.json.
+# The app loads these at runtime: check with `bash scripts/check-week.sh weeks/<monday>.json`, push only the file, no build or version bump.

@@ -1,4 +1,4 @@
-# pc-v39: weeks as data. A week is one JSON object (docs/week-format.md) built with the same builders as the code,
+# pc-v39: weeks as data. A week is one JSON object (docs/week-schema.md) built with the same builders as the code,
 # validated (ids, How-to coverage, safety terms, effort words, run-instead totals), loaded from weeks/*.json at build
 # time or imported on the phone (History → Import week). The sample week renders, audits clean, runs and logs.
 import json, glob, os, copy
@@ -34,11 +34,10 @@ with sync_playwright() as pw:
     w=copy.deepcopy(SAMPLE);w["sess"]["kb0106"]["blocks"][2]["list"]=w["sess"]["kb0106"]["blocks"][2]["list"][:2];r=V(w)
     ok("warns (not blocks) on a circuit with fewer than 3 moves",r["errors"]==[] and any("fewer than 3" in x for x in r["warnings"]),r)
     ok("not JSON object → one clear error",V("nope")["errors"]==["Not a week object."])
-    # built-in weeks: every weeks/*.json validates
-    files=sorted(glob.glob(os.path.join(os.path.dirname(__file__),"..","weeks","*.json")))
+    # the fixture weeks (frozen copies served as weeks/ in tests) validate; real weeks/*.json are checked by scripts/check-week.sh
+    files=sorted(glob.glob(os.path.join(os.path.dirname(__file__),"fixtures","weeks","*.json")))
     for f in files:
-        r=V(json.load(open(f)));ok(f"weeks/{os.path.basename(f)} validates",r["errors"]==[],r["errors"][:3])
-    print("built-in week files:",len(files))
+        r=V(json.load(open(f)));ok(f"fixture weeks/{os.path.basename(f)} validates",r["errors"]==[],r["errors"][:3])
     ok("Weeks list shows the coded weeks and the import button",p.evaluate("()=>{document.querySelectorAll('details').forEach(function(d){d.open=true});return document.querySelectorAll('#wks li').length}")>=4 and p.locator("#imp").count()==1)
     c.close()
     # ---------------- 2. the sample week, imported, renders and audits clean ----------------

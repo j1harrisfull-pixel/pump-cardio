@@ -1,4 +1,4 @@
-# Brief for Grok: how you deliver a week to Pump + Cardio (from pc-v39)
+# Brief for Grok: how you deliver a week to Pump + Cardio (updated for pc-v81: the plan is live data)
 
 **James's decision, 9 Nov 2026: he does not want to import anything by hand.** You push each week to `main`
 yourself, so it appears in the app when he refreshes. A week is one JSON file, `weeks/<monday>.json`. The app
@@ -6,7 +6,7 @@ validates it and builds the sessions itself. You do not edit src/app.js or any J
 owns the app's feature code. If you are asked for "this week's workouts", the pushed week is the deliverable.
 
 ## What you produce
-One JSON object per week. Follow docs/week-format.md in the repo and copy docs/week-sample.json as your
+One JSON object per week. Follow docs/week-schema.md in the repo (the one fixed format; unknown keys are rejected) and copy docs/week-sample.json as your
 starting point (it is a complete, valid week). Shape:
 
 {"v":1,"week":"2026-11-09","title":"Week 5 · short title",
@@ -37,14 +37,19 @@ Every timer block needs a unique id, h (header type) and name; note is the instr
 - Safety line under 160 characters; strength sessions say breathe out on the effort.
 - Strength at RPE 6 to 7, two reps in reserve. Keep sessions around 30 to 40 minutes.
 
-## Delivery (James's decision, 9 Nov 2026)
-Push the week to `main` yourself; James should never have to paste or import anything. For each week:
-1. Write `weeks/<monday>.json` and the rationale in `docs/programme-weekN.md`.
-2. Add the week's content checks in `tests/test_vNN.py` (written with `tests/lib.py`) and add the suite to `FULL` in `scripts/test.sh`.
-3. Bump the version (`bash scripts/bump.sh NN`), build (`bash scripts/build.sh`) and run the tests.
-4. Push to `main`, then check the live `sw.js` shows the new version.
+## Delivery (pc-v81: no build, no version bump, no tests)
+Push the week to `main` yourself; James never pastes or imports anything. The app loads `weeks/<monday>.json` live:
+1. Write or edit `weeks/<monday>.json` (and the rationale in `docs/programme-weekN.md` for a new week).
+2. Check it: `bash scripts/check-week.sh weeks/<monday>.json` (about a second, Node only). It uses the app's own
+   validator, so it passes exactly when the phone will accept the file. Fix every error it prints.
+3. Push only that file to `main`. Do not touch src/, index.html, sw.js or tests; do not bump or build.
+4. It shows on his phone within about a minute, next time the app opens or comes back to the front (or straight away
+   when he pulls it up again). If the file were invalid, the phone would keep the last good plan and show
+   "Plan update failed", so always run step 2.
+To change a single day (a different session, a lighter day), edit that day in the week's file the same way. Days he
+has already logged keep their log; only the plan changes.
 In chat, send James a short plain summary of the week (rationale and progression notes), not the JSON.
-History → Weeks → Import week stays in the app as a fallback only.
+Settings → Import week stays in the app as a fallback only.
 
 ## What you get back
 His exported history. It shows, per day, planned versus actual for each exercise ("planned 4 × 6 → 22 kg ·

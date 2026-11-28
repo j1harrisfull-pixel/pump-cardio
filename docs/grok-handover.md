@@ -70,7 +70,7 @@ All new fields are optional. Older entries simply lack them.
 
 ## 4. What to write back (so the app shows it well)
 
-- **Since pc-v39 a week is one JSON file, not JavaScript.** Write `weeks/<monday>.json` following `docs/week-format.md`
+- **Since pc-v39 a week is one JSON file, not JavaScript.** Write `weeks/<monday>.json` following `docs/week-schema.md`, check it with `bash scripts/check-week.sh` and push only that file (since pc-v81 the app loads it live: no build, no bump, no tests)
   (complete example: `docs/week-sample.json`). The app validates it (ids, How-to coverage, banned terms, effort words,
   run-instead totals) and builds the sessions itself. James can also paste the same JSON into the app
   (History → Weeks → Import week) and train the same day, no deploy needed. Keep `docs/programme-weekN.md` for the rationale.

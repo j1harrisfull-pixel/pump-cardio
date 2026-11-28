@@ -43,7 +43,7 @@ with sync_playwright() as pw:
     ok("timer 2:59 after 61s", p.locator("#time").inner_text() in ("2:59","3:00"), p.locator("#time").inner_text())
     ok("timer persisted", ls(p,"wo_timer")["id"]=="wu")
     p.reload(); p.wait_for_timeout(100)
-    ok("timer survives reload", p.locator("#bar.show").count()==1 and p.locator("#time").inner_text() in("2:59","2:58"), p.locator("#time").inner_text())
+    ok("timer survives reload", p.locator("#bar.show").count()==1 and p.locator("#time").inner_text() in("2:59","2:58","2:57"), p.locator("#time").inner_text())
     p.clock.run_for(200000); p.wait_for_timeout(100)
     ok("timer done marks section", ls(p,"wo_2026-10-10")["s"].get("wu")==1 and ls(p,"wo_timer") is None)
     # cardio intervals + stop

@@ -490,10 +490,10 @@ Object.assign(RI,{
  walk08:{w08walk:{name:"Zone 2 run with walk breaks",note:"Steady pace, Zone 2, RPE 5–6.",small:"1:00 walk break whenever needed: tap +1 walk break.",segs:[["STEADY",1920,"Zone 2 run"]],counter:1}}});
 var LS={get:function(k,d){try{var v=localStorage.getItem(k);if(v==null)return d;try{return JSON.parse(v);}catch(e){return v;}}catch(e){return d;}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){LS.err=(e&&e.name)||"error";return false;}},ok:function(k,v){var j=JSON.stringify(v);if(!LS.set(k,v))return false;try{if(localStorage.getItem(k)===j)return true;LS.err="read-back mismatch";}catch(e){LS.err=(e&&e.name)||"error";}return false;},del:function(k){try{localStorage.removeItem(k);}catch(e){}}};
 
-// ---- weeks as data (pc-v39). A week is one JSON object (docs/week-format.md): sessions, days, How-to entries and
-// run-instead versions. Built-in weeks come from weeks/*.json (scripts/build.sh inlines them as WEEKS_BUILTIN);
-// imported weeks live in localStorage wo_weeks {monday: week} and are applied after the built-in ones. A week never
-// replaces a session id that already exists in the code, so saved logs keep rendering.
+// ---- weeks as data (pc-v39). A week is one JSON object (docs/week-schema.md): sessions, days, How-to entries and
+// run-instead versions. Since pc-v81 weeks/*.json are loaded at runtime (see "live plan" below), not built in;
+// imported weeks live in localStorage wo_weeks {monday: week} and are applied after them. A week never replaces a
+// session id that already exists in the code (weeks 1 to 4), so saved logs keep rendering.
 var WEEKS={};
 var SPEC=["moves","phase","dir","sec","n","work","wl","rl","rounds","cycle","win"];
 function strip(b,keys){keys.forEach(function(q){delete b[q];});return b;}
@@ -512,8 +512,19 @@ var EFFORT=/\b(easy|steady|moderate)\b/i;
 var BANNED=new RegExp(["\\bhard\\b","min\\/"+"km","km\\/"+"h","\\/500 ?"+"m","drag "+"factor","moderate-"+"hard","steady-"+"hard","easy-"+"steady","barbell","back squat","conventional deadlift","snatch","handstand","headstand","inverted","valsalva"].join("|"),"i");
 var BANNED2=new RegExp(["\\b[Bb]ri"+"sk\\b","\\bj"+"og\\b"].join("|"));  // effort words we never use (case sensitive: JOG is a clock phase)
 var PHASES=["READY","WORK","REST","WARM-UP","EASY","STEADY","JOG","FLOW","STRETCH","MOBILITY","FINISH","COOL-DOWN","WALK"];
+// pc-v81: the one fixed format (docs/week-schema.md). Every key not listed here is an error, so a typo never passes silently.
+var WK_KEYS={top:"v week title notes x ht hal sess days ri rin ris",sess:"name short safe g0 rest quick blocks",day:"main backup quick",item:"x lab rp tp cue sw ru side",
+ T:"k id h name note small list counter amrap",flow:"moves phase dir",tm:"sec phase",iv:"n work rest wl rl",core:"rounds moves rest",emom:"rounds win cycle",timer:"segs",
+ ex:"k h mode n rr unit tid items note fill gn",fields:"k dist",rest:"k name note"};
+function wkKeys(o,list,where,err){if(!o||typeof o!="object"||Array.isArray(o)){err(where+" must be an object.");return;}var ok=list.split(" ");Object.keys(o).forEach(function(q){if(ok.indexOf(q)<0)err(where+": unknown key \""+q+"\" (see docs/week-schema.md).");});}
+function wkBlockKeys(b,where,err){if(!b||typeof b!="object"){err(where+" must be an object.");return;}var k=b.k;if(["flow","tm","iv","core","emom","timer"].indexOf(k)>=0)wkKeys(b,WK_KEYS.T+" "+WK_KEYS[k],where+" ("+k+")",err);else if(k=="ex"||k=="fields"||k=="rest")wkKeys(b,WK_KEYS[k],where+" ("+k+")",err);else err(where+": unknown kind \""+k+"\".");}
 function validateWeek(w){var E=[],W=[],info={sess:0,days:0,how:0};var err=function(m){E.push(m);},warn=function(m){W.push(m);};
- if(!w||typeof w!="object")return {errors:["Not a week object."],warnings:[],info:info};
+ if(!w||typeof w!="object"||Array.isArray(w))return {errors:["Not a week object."],warnings:[],info:info};
+ wkKeys(w,WK_KEYS.top,"week",err);if(!w.sess||typeof w.sess!="object"||Array.isArray(w.sess))return {errors:E.concat(["sess must be an object of sessions."]),warnings:W,info:info};if(!w.days||typeof w.days!="object"||Array.isArray(w.days))return {errors:E.concat(["days must be an object of dates."]),warnings:W,info:info};
+ Object.keys(w.sess).forEach(function(k){var S=w.sess[k];if(!/^[a-z0-9]+$/.test(k))err("Session id \""+k+"\": use lower case letters and digits only.");wkKeys(S,WK_KEYS.sess,"sess."+k,err);if(S&&!Array.isArray(S.blocks))err("sess."+k+": blocks must be a list.");else if(S)S.blocks.forEach(function(b,i){wkBlockKeys(b,"sess."+k+" block "+(i+1),err);if(b&&Array.isArray(b.items))b.items.forEach(function(it,j){wkKeys(it,WK_KEYS.item,"sess."+k+" block "+(i+1)+" item "+(j+1),err);});});});
+ Object.keys(w.days).forEach(function(d){wkKeys(w.days[d],WK_KEYS.day,"days."+d,err);});
+ Object.keys(w.ri||{}).forEach(function(k){Object.keys(w.ri[k]||{}).forEach(function(id){wkBlockKeys(w.ri[k][id],"ri."+k+"."+id,err);});});
+ if(E.length)return {errors:E,warnings:W,info:info};
  if(w.v!=1)err("v must be 1.");
  if(!/^\d{4}-\d\d-\d\d$/.test(w.week||""))err("week must be the Monday as YYYY-MM-DD.");else if(pd(w.week).getDay()!=1)err("week "+w.week+" is not a Monday.");
  var mon=w.week||"",sun=mon?addDays(mon,6):"";var B;try{B=buildWeek(w);}catch(e){return {errors:["Could not build the sessions: "+(e&&e.message||e)],warnings:W,info:info};}
@@ -556,7 +567,29 @@ Object.assign(RIS,{bk27:STOP_RUN,bk31:STOP_RUN,walk01:STOP_RUN});
 Object.assign(RIN,{bk07:["Backup · Zone 2 Run + Floor Core","Run"],walk08:["Zone 2 Run 32 + Stretch","Run"]});
 Object.assign(RIS,{bk07:STOP_RUN,walk08:STOP_RUN});
 // weeks as data load here, after every table they extend exists; then run-instead versions attach to their blocks
-(typeof WEEKS_BUILTIN!="undefined"&&Array.isArray(WEEKS_BUILTIN)?WEEKS_BUILTIN:[]).forEach(function(w){applyWeek(w,"file");});
+if(typeof CHECKWEEK=="function"){CHECKWEEK({validateWeek:validateWeek,applyWeek:applyWeek,WEEKS:WEEKS,SESS:SESS});return;}  // scripts/check-week.sh evaluates the app up to here in Node
+// ---- live plan (pc-v81). The app is a fixed shell; the plan is data. weeks/<monday>.json is fetched from the network every
+// time the app opens or comes back to the front (never through the service worker cache), validated with validateWeek, and
+// the last good copy of each week is kept in wo_plancache {monday: week, _t: last fetch}. An invalid or unreadable file is
+// ignored (the last good copy stays) and Today shows "Plan update failed". A changed week, or a new file for last, this or
+// next week, rebuilds the app (a reload) as soon as nothing is open; other new weeks are stored for the next open: no session, timer, rest, sheet or text field. Logs (wo_log) are never touched by any of this.
+var PLC=LS.get("wo_plancache",{});if(!PLC||typeof PLC!="object"||Array.isArray(PLC))PLC={};
+var PLAN={pend:false,busy:false,last:0};
+function plMon(off){var d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7)+7*off);return ymd(d);}
+function plCopy(w){return JSON.parse(JSON.stringify(w));}
+function plUrl(m){return "weeks/"+m+".json?t="+Date.now();}
+function plWin(){var o=[];for(var i=-3;i<=2;i++)o.push(plMon(i));return o;}
+// first run only (no copy on the phone yet): fetch last, this and next week before anything renders, so the first screen has a plan
+if(!PLC._t)[-1,0,1].forEach(function(i){var m=plMon(i);if(PLC[m])return;try{var x=new XMLHttpRequest();x.open("GET",plUrl(m),false);x.send();if(x.status==200){var w=JSON.parse(x.responseText);if(validateWeek(plCopy(w)).errors.length==0)PLC[m]=w;}}catch(e){}});
+Object.keys(PLC).filter(function(m){return m!="_t";}).sort().forEach(function(m){applyWeek(plCopy(PLC[m]),"live");});
+function planErr(m,msg){var e={week:m,msg:String(msg).slice(0,200),at:Date.now()};LS.set("wo_planerr",e);planNote();}
+function planNote(){var el=document.getElementById("planerr");if(!el)return;var e=LS.get("wo_planerr",null);el.hidden=!e;if(e)el.textContent="Plan update failed · using the last good plan ("+(e.week?sdl(e.week):"")+": "+e.msg+")";}
+function planSafe(){return !isOpen&&!T&&!RT&&!document.querySelector(".swp.show,#hs.show,#ov.show,#dms.show")&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));}
+function planApply(){if(PLAN.pend&&planSafe()){PLAN.pend=false;location.reload();}}
+function refreshPlan(force){if(PLAN.busy||(!force&&Date.now()-PLAN.last<5000)||typeof fetch!="function")return;PLAN.busy=true;PLAN.last=Date.now();var bad=null,ok=0,got=0,near={};[-1,0,1].forEach(function(i){near[plMon(i)]=1;});
+ Promise.all(plWin().map(function(m){return fetch(plUrl(m),{cache:"no-store"}).then(function(r){got++;if(r.status==404)return null;if(!r.ok)throw new Error("HTTP "+r.status);return r.text();}).then(function(t){if(t==null)return;ok++;var w;try{w=JSON.parse(t);}catch(e){bad=[m,"not valid JSON"];return;}
+  if(JSON.stringify(w)==JSON.stringify(PLC[m]))return;var v=validateWeek(plCopy(w));if(v.errors.length){bad=[m,v.errors[0]];return;}var had=!!PLC[m];PLC[m]=w;if(had||near[m])PLAN.pend=true;},function(){});}))
+ .then(function(){PLAN.busy=false;if(got)PLC._t=Date.now();LS.set("wo_plancache",PLC);if(bad)planErr(bad[0],bad[1]);else if(ok){LS.del("wo_planerr");planNote();}planApply();});}
 (function(){var m=LS.get("wo_weeks",{});if(m&&typeof m=="object")Object.keys(m).sort().forEach(function(k){applyWeek(m[k],"import");});})();
 Object.keys(RI).forEach(function(k){SESS[k].blocks.forEach(function(b){var v=RI[k][b.id];if(!v)return;var a=0,c=0;b.segs.forEach(function(g){a+=g[1];});v.segs.forEach(function(g){c+=g[1];});if(a!=c)throw new Error("run-instead time mismatch "+b.id);b.ri=v;});});
 var ALIAS={"Zone 2 Run":["Easy Run"],"Backup · Zone 2 Row + Mobility":["Backup · Easy Row + Mobility"],"Backup · Dumbbell Flow + Zone 2 Run":["Backup · Dumbbell Flow + Easy Run"]};
@@ -602,7 +635,9 @@ function plan(k){var S=S_(k);return S?S.short:null;}
 function mode(k){return k<SD?"pre":k>today?"future":k<today?"past":"today";}
 function logs(){var l=LS.get("wo_log",[]);return Array.isArray(l)?l:[];}
 function sameE(e,k,name){return e.date==k&&(!name||isName(e.name||"Pump + Cardio",name)||(e.custom&&e.type&&e.type==curType(k)));}
-function logFor(k,name){var l=logs();for(var i=0;i<l.length;i++)if(sameE(l[i],k,name))return l[i];return null;}
+function logFor(k,name){var l=logs();for(var i=0;i<l.length;i++)if(sameE(l[i],k,name))return l[i];
+ // pc-v81: a plan update may rename a session that is already logged; the log still belongs to that day through its session id
+ if(name){var si=sid(k);for(var j=0;j<l.length;j++){var e=l[j];if(e&&e.date==k&&e.type!="extra"&&e.sid&&e.sid==si)return e;}}return null;}
 function sdone(d,id){return !!(P(d).s[id]||R(d).s[id]);}
 // audio
 var ac=null;function unlock(){audioMode();try{if(!ac){var C=window.AudioContext||window.webkitAudioContext;if(!C)return;ac=new C();var b=ac.createBuffer(1,1,22050),s=ac.createBufferSource();s.buffer=b;s.connect(ac.destination);s.start(0);}if(ac.state!="running")ac.resume();}catch(e){}sndUI();}
@@ -901,7 +936,7 @@ $("alt").hidden=!hasBk;if(hasBk){on=on&&!qo;$("alt").textContent=on?"↩ Back to
 if(m=="today")wake();$("swap").hidden=!(m=="today"||m=="future")||!!S.tbc;$("swap").textContent=m=="today"?"Swap today's session":"Swap this session";var hr=hasRI(S);$("ri").hidden=!hr;if(hr){var ro=riOn(sel);$("ri").textContent=ro?"↩ Back to "+(sid(sel)=="row"?"row":"Assault Runner / walk"):"Run instead (outdoor run)";$("ri").classList.toggle("on",ro);if(hr)$("dctl").hidden=false;}
 // pc-v50: the rare options (backup, quick option, run instead, swap) sit behind one "Change session" button; the menu
 // stays open while one of them is active so "↩ Back to main" is always in reach (wo_chg=1 keeps it open, used by the tests)
-var dm0=TABS?dayMenu(sel):[];$("mvb").hidden=dm0.indexOf("move")<0;$("rsb").hidden=!(dm0.indexOf("rest")>=0||dm0.indexOf("back")>=0);$("rsb").textContent=dm0.indexOf("back")>=0?"Back to "+((SESS[baseSid(sel)]||{}).name||"plan"):"Make this a rest day";$("dob").hidden=!(dm0.indexOf("do")>=0||dm0.indexOf("undo")>=0);$("dob").textContent=dm0.indexOf("undo")>=0?"Back to "+doLab(sel):"Do a different session today";if(!$("mvb").hidden||!$("rsb").hidden||!$("dob").hidden)$("dctl").hidden=false;
+var dm0=TABS?dayMenu(sel):[];$("mvb").hidden=dm0.indexOf("move")<0;$("rsb").hidden=!(dm0.indexOf("rest")>=0||dm0.indexOf("back")>=0);$("rsb").textContent=dm0.indexOf("back")>=0?"Back to "+((SESS[baseSid(sel)]||{}).name||"plan"):"Make this a rest day";$("dob").hidden=!(dm0.indexOf("do")>=0||dm0.indexOf("undo")>=0);$("dob").textContent=dm0.indexOf("undo")>=0?"Back to "+doLab(sel):"Do a different session";if(!$("mvb").hidden||!$("rsb").hidden||!$("dob").hidden)$("dctl").hidden=false;
 var anyOpt=["alt","qk","ri","swap","mvb","rsb","dob"].some(function(i){return !$(i).hidden;}),act=altOn(sel)||qOn(sel)||(hr&&riOn(sel)),openM=!!(DCO[sel]||act||LS.get("wo_chg",0));
 $("chg").hidden=!anyOpt||!!act||!!LS.get("wo_chg",0);$("chg").textContent=DCO[sel]?"Hide session options":"Change session";$("chg").setAttribute("aria-expanded",openM?"true":"false");$("dcm").hidden=!openM;if(!anyOpt)$("dctl").hidden=true;
 renderSess();hist();}
@@ -1053,7 +1088,7 @@ function weekSwapped(){return curWeekDays().some(function(k){return srcOf(k)!=k;
 function resetWeek(){var m=LS.get("wo_daymap",{});if(!m||typeof m!="object")m={};curWeekDays().forEach(function(k){delete m[k];});LS.set("wo_daymap",m);}
 // ---- pc-v79: moving sessions between days from one menu. Tapping a day only ever opens it. A day's menu (the ... on a Week
 // row, or Change session on the session screen) offers: Move to another day (swap), Make this a rest day (with Undo),
-// Do a different session today. wo_do {date: session id} makes that date show another session of the week without
+// Do a different session (pc-v81: any open day; the list starts with that day's backup, which sets wo_alt). wo_do {date: session id} makes that date show another session of the week without
 // touching the plan; Reset week to plan clears moves and rest changes. The legacy Edit plan mode stays only in the flat layout.
 var PLK=["wo_daymap","wo_plan","wo_alt","wo_ri","wo_quick","wo_do"],DMK=null;
 function wkDays(k){var m=monOf(k),o=[];for(var i=0;i<7;i++)o.push(addDays(m,i));return o;}
@@ -1068,17 +1103,19 @@ function dayLock(k){if(logs().some(function(e){return e&&e.date==k&&e.type!="ext
 function moveTargetWhy(k,t){if(t==k)return "This is the day it is on.";if(t<today)return "That day is over.";if(t<SD||t<=LEGACY_END||!baseSid(t))return "No plan that day.";var w=dayLock(t);if(w)return w.replace(/\.$/,"");
  if(k<today){var o=LS.get("wo_plan",{})||{},S=S_(t);if(S&&!S.rest&&o[t]!="Rest")return "That would put "+S.name+" on a day that is over.";}return "";}
 function dayMenu(k){var out=[];if(k<SD||k<=LEGACY_END)return out;var b=baseSid(k),S=b&&SESS[b];if(!S)return out;var o=LS.get("wo_plan",{})||{},isRest=o[k]=="Rest",lk=dayLock(k);if(lk)return out;
- if(isRest)out.push("back");else{if(k>=today&&!S.rest&&!doOf(k))out.push("rest");if(!doOf(k)&&wkDays(k).some(function(t){return !moveTargetWhy(k,t);}))out.push("move");
-  if(k==today&&!doOf(k)&&doList().length)out.push("do");if(doOf(k))out.push("undo");}
+ if(isRest)out.push("back");else{if(!S.rest&&!doOf(k))out.push("rest");if(!doOf(k)&&wkDays(k).some(function(t){return !moveTargetWhy(k,t);}))out.push("move");
+  if(!doOf(k)&&doList(k).length)out.push("do");if(doOf(k))out.push("undo");if(altOn(k)&&bkOf(k))out.push("unbk");}
  return out;}
-function doList(){var out=[];wkDays(today).forEach(function(d){if(d==today||d<SD||d<=LEGACY_END)return;var b=baseSid(d),S=b&&SESS[b];if(!S||S.rest||S.tbc)return;out.push({d:d,id:b,S:S,done:!!logFor(d,S.name)});});return out;}
+function doList(k){k=k||today;var out=[],own=baseSid(k),bk=bkOf(k);if(bk&&SESS[bk]&&!altOn(k)&&!doOf(k))out.push({bk:1,d:k,id:bk,S:SESS[bk]});
+ wkDays(k).forEach(function(d){if(d==k||d<SD||d<=LEGACY_END)return;var b=baseSid(d),S=b&&SESS[b];if(!S||S.rest||S.tbc||b==own)return;out.push({d:d,id:b,S:S,done:!!logFor(d,S.name)});});return out;}
 function moveContent(a0,b0){swapDays(a0,b0);["wo_plan","wo_alt","wo_ri","wo_quick"].forEach(function(n){var o=LS.get(n,{});if(!o||typeof o!="object")o={};var va=o[a0],vb=o[b0];delete o[a0];delete o[b0];if(vb!=null)o[a0]=vb;if(va!=null)o[b0]=va;LS.set(n,o);});}
 function planDone(){$("dms").classList.remove("show");if(isOpen)closeP();else all();}
 function doMove(k,t){var snap=snapPlan(),n1=nameOf(k),n2=nameOf(t),rest2=!!(S_(t)&&S_(t).rest);moveContent(k,t);planDone();planToast("Moved "+n1+" to "+dn3(t)+"."+(rest2?"":" "+n2+" is now on "+dn3(k)+"."),snap);}
 function setRest(k,on){var snap=snapPlan(),o=LS.get("wo_plan",{})||{};if(on)o[k]="Rest";else delete o[k];LS.set("wo_plan",o);planDone();var S2=on?null:S_(k);planToast(on?dn3(k)+" is now a rest day.":dn3(k)+" is back to "+(S2?S2.name:"its session")+".",snap);}
 function setDo(k,id){var snap=snapPlan(),d=LS.get("wo_do",{})||{};if(id)d[k]=id;else delete d[k];LS.set("wo_do",d);
  if(id){["wo_alt","wo_ri","wo_quick"].forEach(function(n){var q=LS.get(n,{});if(q&&q[k]){delete q[k];LS.set(n,q);}});var o=LS.get("wo_plan",{})||{};if(o[k]=="Rest"){delete o[k];LS.set("wo_plan",o);}}
- planDone();var S3=S_(k);planToast(id?"Today is "+(S3?S3.name:"another session")+". Your plan for today is unchanged.":"Back to today's plan.",snap);}
+ planDone();var S3=S_(k),dw=k==today?"today":dn3(k);planToast(id?(k==today?"Today":dn3(k))+" is "+(S3?S3.name:"another session")+". Your plan for "+dw+" is unchanged.":"Back to the plan for "+dw+".",snap);}
+function setBk(k,on){var snap=snapPlan();if(on){var d=LS.get("wo_do",{})||{};if(d[k]){delete d[k];LS.set("wo_do",d);}var o=LS.get("wo_plan",{})||{};if(o[k]=="Rest"){delete o[k];LS.set("wo_plan",o);}var q=LS.get("wo_quick",{})||{};if(q[k]){delete q[k];LS.set("wo_quick",q);}}setAlt(k,on);planDone();var S5=S_(k);planToast(on?(k==today?"Today":dn3(k))+" is the backup: "+(S5?S5.name:"")+".":"Back to "+(S5?S5.name:"the plan")+".",snap);}
 function weekChanged(days){var m=LS.get("wo_daymap",{})||{},o=LS.get("wo_plan",{})||{};return days.some(function(d){return (typeof m[d]=="string"&&m[d]!=d)||o[d]=="Rest";});}
 function resetWeekPlan(days){var snap=snapPlan(),m=LS.get("wo_daymap",{})||{},o=LS.get("wo_plan",{})||{},kept=0,seen={},lockd=function(d){return !!dayLock(d);};
  days.forEach(function(d){if(seen[d]||typeof m[d]!="string"||m[d]==d)return;var cy=[d],x=m[d];seen[d]=1;while(x&&x!=d&&cy.indexOf(x)<0){cy.push(x);seen[x]=1;x=m[x];}
@@ -1090,19 +1127,20 @@ function dmOpen(v,k,t){DMK=k;var S=S_(k),h="",menu=dayMenu(k),btn=function(a1,tx
   if(menu.indexOf("move")>=0)h+=btn("move","Move to another day");
   if(menu.indexOf("rest")>=0)h+=btn("rest","Make this a rest day");
   if(menu.indexOf("back")>=0){var b0=baseSid(k);h+=btn("back","Back to "+(b0&&SESS[b0]?esc(SESS[b0].name):"plan"));}
-  if(menu.indexOf("do")>=0)h+=btn("do","Do a different session today");
+  if(menu.indexOf("do")>=0)h+=btn("do","Do a different session");
+  if(menu.indexOf("unbk")>=0){var b1=baseSid(k);h+=btn("unbk","Back to "+(b1&&SESS[b1]?esc(SESS[b1].name):"plan"));}
   if(menu.indexOf("undo")>=0)h+=btn("undo","Back to "+esc(doLab(k)));
   if(!h)h='<p class="swd">'+esc(dayLock(k)||"Nothing to change on this day.")+'</p>';}
  else if(v=="move"){$("dm_t").textContent="Move "+nameOf(k)+" to…";$("dm_d").textContent="Pick a day. Days that are over or already done can't be used.";
   wkDays(k).forEach(function(d){var why=moveTargetWhy(k,d),dd=pd(d),S2=S_(d);h+='<button type="button" class="dmrow" data-dm="to" data-t="'+d+'"'+(why?' disabled':'')+'><span class="wd">'+dd.toLocaleDateString("en-GB",{weekday:"short"})+'<b>'+dd.getDate()+'</b></span><span class="wn">'+esc(S2?S2.name:"–")+'<small>'+esc(why||(S2&&S2.rest?"Rest day":(S2&&S2.tot>0?(S2.est?"≈ ":"")+Math.round(S2.tot/60)+" min":"")))+'</small></span></button>';});}
  else if(v=="swap"){$("dm_t").textContent="Swap with "+nameOf(t)+"?";$("dm_d").textContent=nameOf(k)+" goes to "+dn3(t)+". "+nameOf(t)+" goes to "+dn3(k)+".";h=btn("swap","Swap "+dn3(k)+" and "+dn3(t),"",' data-t="'+t+'"')+btn("move","Pick another day");}
- else if(v=="do"){$("dm_t").textContent="Do a different session today";$("dm_d").textContent="Pick one from this week. Your plan for today stays as it is.";
-  doList().forEach(function(x){var dd=pd(x.d);h+='<button type="button" class="dmrow" data-dm="pick" data-id="'+x.id+'"><span class="wd">'+dd.toLocaleDateString("en-GB",{weekday:"short"})+'<b>'+dd.getDate()+'</b></span><span class="wn">'+esc(x.S.name)+'<small>'+(x.done?"Done already":(x.S.tot>0?(x.S.est?"≈ ":"")+Math.round(x.S.tot/60)+" min":""))+'</small></span></button>';});
+ else if(v=="do"){$("dm_t").textContent="Do a different session"+(k==today?" today":" on "+dn3(k));$("dm_d").textContent="Pick the backup or another session from this week. The plan itself stays as it is.";
+  doList(k).forEach(function(x){var dd=pd(x.d);h+='<button type="button" class="dmrow" data-dm="'+(x.bk?"pickbk":"pick")+'" data-id="'+x.id+'"><span class="wd">'+(x.bk?"Backup":dd.toLocaleDateString("en-GB",{weekday:"short"})+'<b>'+dd.getDate()+'</b>')+'</span><span class="wn">'+esc(x.S.name)+'<small>'+(x.done?"Done already":(x.S.tot>0?(x.S.est?"≈ ":"")+Math.round(x.S.tot/60)+" min":""))+'</small></span></button>';});
   if(!h)h='<p class="swd">There is no other session this week.</p>';}
  $("dm_b").innerHTML=h;$("dms").classList.add("show");}
 $("dms").addEventListener("click",function(e){if(e.target===this||e.target.closest(".dmx")){$("dms").classList.remove("show");return;}var b=e.target.closest("[data-dm]");if(!b||b.disabled)return;var a1=b.dataset.dm,k=DMK,t=b.dataset.t;
  if(a1=="move")dmOpen("move",k);else if(a1=="to"){var S4=S_(t);if(S4&&!S4.rest)dmOpen("swap",k,t);else doMove(k,t);}else if(a1=="swap")doMove(k,t);
- else if(a1=="rest")setRest(k,true);else if(a1=="back")setRest(k,false);else if(a1=="do")dmOpen("do",k);else if(a1=="pick")setDo(k,b.dataset.id);else if(a1=="undo")setDo(k,null);});
+ else if(a1=="rest")setRest(k,true);else if(a1=="back")setRest(k,false);else if(a1=="do")dmOpen("do",k);else if(a1=="pick")setDo(k,b.dataset.id);else if(a1=="pickbk")setBk(k,true);else if(a1=="unbk")setBk(k,false);else if(a1=="undo")setDo(k,null);});
 $("mvb").onclick=function(){dmOpen("move",sel);};
 $("rsb").onclick=function(){setRest(sel,dayMenu(sel).indexOf("back")<0);};
 $("dob").onclick=function(){if(doOf(sel))setDo(sel,null);else dmOpen("do",sel);};
@@ -1204,7 +1242,7 @@ $("sw_n").addEventListener("input",swapUpd);
 $("sw_go").addEventListener("click",function(){swapUpd();var q=LS.get("wo_swaps",[]);if(!Array.isArray(q))q=[];q.push({date:sel,at:Date.now(),reasons:RS.filter(function(r){return swR[r];}),note:$("sw_n").value.trim()});LS.set("wo_swaps",q);setTimeout(function(){$("sw_form").hidden=true;$("sw_ok").hidden=false;},50);});
 $("swp").addEventListener("click",function(e){if(e.target===this||e.target.closest(".swx"))$("swp").classList.remove("show");});
 // ---- week import (pc-v39): paste → Check → Save; the page reloads so the new week builds like a built-in one
-function weeksList(){var ks=Object.keys(WEEKS).sort(),h=ks.map(function(k){var w=WEEKS[k],bad=w.errors&&w.errors.length;return "<li><span>w/c "+esc(sdl(k))+(w.title?" · "+esc(w.title):"")+" · "+(w.src=="file"?"built in":"imported")+(bad?" · <b class=\"bad\">not loaded</b>":" · "+w.days+" days")+"</span>"+(w.src=="import"?'<button class="link" data-rmw="'+esc(k)+'">Remove</button>':"")+"</li>";}).join("");
+function weeksList(){var ks=Object.keys(WEEKS).sort(),h=ks.map(function(k){var w=WEEKS[k],bad=w.errors&&w.errors.length;return "<li><span>w/c "+esc(sdl(k))+(w.title?" · "+esc(w.title):"")+" · "+(w.src=="live"?"live":w.src=="file"?"built in":"imported")+(bad?" · <b class=\"bad\">not loaded</b>":" · "+w.days+" days")+"</span>"+(w.src=="import"?'<button class="link" data-rmw="'+esc(k)+'">Remove</button>':"")+"</li>";}).join("");
  var codeWeeks={};Object.keys(PROG).forEach(function(d){var m=monOf(d);if(!WEEKS[m]&&d>LEGACY_END)codeWeeks[m]=1;});h=Object.keys(codeWeeks).sort().map(function(k){return "<li><span>w/c "+esc(sdl(k))+" · built in</span></li>";}).join("")+h;$("wks").innerHTML=h||"<li>No weeks loaded</li>";}
 var IMW=null;
 document.addEventListener("click",function(e){if(e.target.closest("#bknow"))doExport();});
@@ -1315,6 +1353,7 @@ setInterval(function(){reg.update().catch(function(){});},3600000);document.addE
  document.addEventListener("keydown",function(e){if(e.key=="Escape"&&$("stq")&&!$("stq").hidden){$("stq").hidden=true;return;}if(!cur)return;if(e.key=="Escape"){var x=cur.querySelector(".hs_top .swx,#hs_x");if(x)x.click();return;}if(e.key!="Tab")return;
   var f=[].filter.call(cur.querySelectorAll(FOC),vis);if(!f.length)return;var a0=f[0],z=f[f.length-1],ae=document.activeElement;
   if(e.shiftKey&&(ae===a0||!cur.contains(ae))){e.preventDefault();z.focus();}else if(!e.shiftKey&&(ae===z||!cur.contains(ae))){e.preventDefault();a0.focus();}});})();
-window.__app={get today(){return today;},get sel(){return sel;},checkDay:checkDay,sid:sid,view:function(){return S_(sel);},posOf:posOf,emomPlan:emomPlan,exportText:exportText,suggest:suggest,weekRows:weekRows,validateWeek:validateWeek,buildWeek:buildWeek,get WEEKS(){return WEEKS;}};
+planNote();setInterval(planApply,1000);document.addEventListener("visibilitychange",function(){if(document.visibilityState=="visible")refreshPlan();});window.addEventListener("pageshow",function(e){if(e.persisted)refreshPlan();});setTimeout(function(){refreshPlan(true);},0);
+window.__app={refreshPlan:refreshPlan,get PLAN(){return PLAN;},get today(){return today;},get sel(){return sel;},checkDay:checkDay,sid:sid,view:function(){return S_(sel);},posOf:posOf,emomPlan:emomPlan,exportText:exportText,suggest:suggest,weekRows:weekRows,validateWeek:validateWeek,buildWeek:buildWeek,get WEEKS(){return WEEKS;}};
 })();
 </script></body></html>
