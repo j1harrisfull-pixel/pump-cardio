@@ -1,39 +1,49 @@
-# Programme – Week 8 (Mon 30 Nov – Sun 6 Dec 2026) · live data (pc-v81)
+# Programme – Week 8 (Mon 30 Nov – Sun 6 Dec 2026) · live data (pc-v81) · v4
 
-`weeks/2026-11-30.json`, pushed by the Health & Fitness bot. No build, no version bump. Weeks 1–7 unchanged.
+`weeks/2026-11-30.json`, pushed by the Health & Fitness bot. Plan data only: no app code, no build, no version bump.
 
-**Built from the last logs.** Latest export is 23 Nov (logs to 18 Nov). Double progression from logged sets, not the plan:
-bench 20 kg 7/7/7/7 (16 Nov) → 4 × 8 (8/8/8/8 already done last Monday → 22 kg × 6); chin-up 8/8/8 → 3 × 9; chest-supported
-row 17.5 kg 8/8/8 → 3 × 10 (or stay on 20 kg × 8 if that was clean); split squat 10 kg 7/7/7 → 3 × 8 each side; RDL 17.5 kg
-10/10/10 (top of range) → up to 20 kg × 8. Last week of this anchor block; week 9 swaps the anchors for close variations.
+**What James approved (29 Nov).** After checking the plan against Marcus Filly (Functional Bodybuilding) and Nick Bare:
+bilateral compound anchors at 4 sets (dumbbell bench, half kneeling single arm cable pulldown instead of the chin-up he
+dislikes, chest supported dumbbell row, dumbbell goblet squat, dumbbell RDL; split squat as a C lift), coach-standard
+names, Filly-first How-to videos, and **at least three hard sessions a week, one of them a run** (12:32). Approved to go in
+the app at 12:38.
 
-**Health checks.** Left shoulder pain rotating under load (16 Nov note, current status not reported): no pullovers, halos,
-windmills or get-ups this week; half-kneeling press is pain-free range only with an incline push-up swap. Hospital appointment
-Fri 4 Dec 11:15: Friday is a rest day (optional gentle stretch later), Thursday's chipper stays steady RPE 5–6.
-No illness or tiredness reported. New medication noted by James 23 Nov ("doesn't affect fitness"); hospital limits stay.
+**Built from the last logs.** Latest export 23 Nov (logs to 18 Nov): bench 20 kg 7/7/7/7 → 4 × 8 (22 kg next if clean);
+row 17.5 kg 8/8/8 → 4 × 10 (20 kg if last week was easy); RDL 17.5 kg 10/10/10 → 20 kg × 6–8; split squat 10 kg 7/7/7 → 8.
+Goblet squat starts at one 20 kg dumbbell (only a 16 kg kettlebell goblet squat logged before).
 
-## Why it's varied
-- Mon: EMOM back with new moves (6 min: horn curl + incline push-up, single-arm kettlebell row by side); new accessories
-  (prone Y-raise filler, half-kneeling press, rear-delt fly to 15).
-- Tue: **progression run by feel** (14 min easy → 10 min steady → 6 min moderate → 6 min easy, ≈6 km), replacing last
-  week's Tempo Triple. Assault Runner guide speeds from week 7 (easy 9.5–9.8, tempo 11.8 km per hour; steady in between).
-- Thu: **chipper** (30 swings, 10 reverse lunges each side, 100 m farmer's carry, 20 glute bridges, 40 m suitcase carry
-  each side, 20 squats, 10:00 cap) after anchors + tibialis raise, single-leg calf raise.
-- Sat: **Bell AMRAP 10:00** (single-arm clean, goblet reverse lunge, swing; new kettlebell moves vs last week's press /
-  deadlift / front-rack squat) then easy 5 km with **6 × 0:20 strides**.
-- Sun: **long easy 7 km** on a new route (he runs 5–12 km; 11.9 km logged 18 Nov).
-- One 16 kg kettlebell only. Stop-signs line shown by the app on every session.
+**Limits kept.** Echo Fri 4 Dec 11:15: Friday rest, Thursday moderate. No breath holding, no max or failure efforts, no
+grinding; lifts at the top of RPE 7 with 1–2 reps in reserve. No barbell, no overhead press anchor, no pullovers, halos or
+windmills (left shoulder). App text tops out at "moderate, RPE 7" (the validator rejects "hard" and RPE 8+), so the hard
+days come from volume, density, pauses and threshold work. Assault Runner guides show km per hour and per km (James).
 
-| Day | Session · hook | Beat this |
-|---|---|---|
-| Mon 30 | Upper · Minute Man | 20 s spare every EMOM minute |
-| Tue 1 | Progression 6K by Feel | Last 6 min strong, not ragged |
-| Wed 2 | Recovery · Hips + Upper Back Reset (optional) | – |
-| Thu 3 | Lower · The Chipper | Chipper inside 10:00 |
-| Fri 4 | Rest · Hospital Day | – |
-| Sat 5 | Bell AMRAP + Strides 5K | Rounds in 10 min; stride 6 as smooth as stride 1 |
-| Sun 6 | New Route Long Easy 7K | Full sentences at the end |
+| Day | Session | Hard? | Key work | ≈ min |
+|---|---|---|---|---|
+| Mon 30 | Upper Strength · Bench + Pull | **yes** | A superset × 4: dumbbell bench press 8 @3210 (2 s pause, 20 kg each hand) + half kneeling single arm cable pulldown 10 each side @3011. B superset × 4: chest supported dumbbell row 10 @2112 (17.5 kg each hand) + rope tricep push down 12 @2011. Pump Density AMRAP 7:00: cable face pull ×15, incline bench dumbbell curl ×10, hands elevated push up ×10 | 45 |
+| Tue 1 | Threshold Run · 4 × 6:00 | **yes** | 12 min easy, strides 4 × 0:20, cruise intervals 4 × 6:00 moderate (RPE 7) / 1:00 easy, 8 min easy (≈8 km). Assault Runner easy 9.5–9.8 km per hour (6:10–6:20 per km), threshold 11.8 km per hour (≈5:05 per km) | 54 |
+| Wed 2 | Recovery · Hips + Upper Back | – | optional flow | 9 |
+| Thu 3 | Lower Strength · Squat + Hinge | moderate | A superset × 4: dumbbell goblet squat 6–8 @3111 (one 20 kg dumbbell) + half kneeling Pallof press 10 each side. B straight sets × 4: dumbbell RDL 6–8 @3111 (20 kg each hand). C superset × 2: rear foot elevated split squat 8 each side (10 kg each hand) + bent knee Copenhagen plank 20 s each side. No finisher | 36 |
+| Fri 4 | Rest Day · Hospital | – | echo 11:15, leave by 10:15; optional gentle stretch later | – |
+| Sat 5 | Full Body Conditioning | **yes** | Every 2:00 × 5: dumbbell skier swing ×12 + goblet lateral lunge ×5 each side. AMRAP 12:00: dual dumbbell hang power clean ×8, dumbbell box step over ×10, kettlebell front rack carry 30 m each side. Easy run 12 min, strides 6 × 0:20, easy 5 min | 52 |
+| Sun 6 | Long Run 7 km | – | easy, conversational, new route | 52 |
+
+**Why the lower anchors stay on Thursday.** Nick Bare keeps heavy lower work away from the long run. Saturday is
+conditioning at moderate loads and high density, so Sunday's long run is not wrecked.
+
+**New vs weeks 5–8.** Filly: paused bench, antagonist A superset (bench + pulldown), peak squeeze row, rope tricep push
+down, cable face pull, incline bench dumbbell curl, Pump Density AMRAP, half kneeling Pallof press, bent knee Copenhagen
+plank, Every 2:00 format, dumbbell skier swing, goblet lateral lunge, dual dumbbell hang power clean, dumbbell box step
+over, kettlebell front rack carry. Nick Bare: one true quality run (threshold cruise intervals, 1:00 recoveries) with
+strides. Removed: horn curl EMOM, chipper, Thursday tibialis and calf fillers, last Saturday's clean / lunge / swing AMRAP.
+
+**Naming.** Session names follow Nick Bare's G1M style (Upper Strength, Lower Strength, Threshold Run, Long Run). Exercise
+names follow Filly's Functional Bodybuilding demo titles; they are set in this week's `x` with the same ids, so logs and
+weight suggestions carry on. How-to video searches lead with a Functional Bodybuilding demo where Filly has one; every
+search was checked to return a demo on 29 Nov.
 
 ## Week 9 plan
-New anchor variations (for example incline dumbbell bench, neutral-grip chin-up, single-arm row, front-foot-elevated split
-squat, single-leg RDL). Progress from James's next export.
+Keep three hard sessions (one a run) and the bilateral compound anchors at 4 sets: dumbbell goblet squat (or dumbbell
+front rack squat), dumbbell RDL, flat dumbbell bench, half kneeling single arm cable pulldown (no chin-ups), chest
+supported dumbbell row. Change tempo, rep range and accessories, not the anchor patterns; unilateral moves stay as B or C
+lifts. Third strength day with overhead press only after the shoulder update; heavier loading, trap bar and RPE 8 work
+only after clinic clearance (echo Fri 4 Dec). Long run builds towards 60 min. Progress from James's next export.

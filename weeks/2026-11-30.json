@@ -1,17 +1,137 @@
 {
  "v": 1,
  "week": "2026-11-30",
- "title": "Week 8 · Minute Man, Chipper, Strides",
- "notes": "Built Sun 29 Nov by the Health & Fitness bot. Last week of this anchor block. Fri 4 Dec is a hospital day: rest.",
+ "title": "Week 8 · Three quality days: bench + pull, cruise intervals, full body",
+ "notes": "Built Sun 29 Nov by the Health & Fitness bot; v4 29 Nov: three quality sessions (Mon upper, Tue threshold run, Sat full body), Thu moderate lower before the echo. Fri 4 Dec hospital day: rest.",
  "x": {
   "incline-rear-fly": [
-   "Incline rear-delt fly",
+   "Incline Bench Dumbbell Rear Delt Fly",
    "4–6 kg each",
    "4–6",
    1
   ],
   "tib-raise": [
-   "Tibialis raise (back to wall)",
+   "Tibialis Raise",
+   "Bodyweight",
+   "",
+   0
+  ],
+  "db-goblet-squat": [
+   "Dumbbell Goblet Squat",
+   "18–22 kg (one dumbbell)",
+   "18–22",
+   1
+  ],
+  "db-bench": [
+   "Dumbbell Bench Press",
+   "16–20 kg each",
+   "16–20",
+   1
+  ],
+  "prone-y-raise": [
+   "Incline Dumbbell Y Raise",
+   "2–4 kg each",
+   "2–4",
+   1
+  ],
+  "cs-row": [
+   "Chest Supported Dumbbell Row",
+   "14–18 kg each",
+   "14–18",
+   1
+  ],
+  "kb-floor-press": [
+   "Kettlebell Floor Press",
+   "12–16 kg",
+   "12–16",
+   1
+  ],
+  "kb-sa-row": [
+   "Single Arm Kettlebell Row",
+   "16–20 kg",
+   "16–20",
+   1
+  ],
+  "incline-pushup": [
+   "Hands Elevated Push Up",
+   "Bodyweight",
+   "",
+   0
+  ],
+  "goblet-squat": [
+   "Kettlebell Goblet Squat",
+   "16–20 kg",
+   "16–20",
+   1
+  ],
+  "db-rdl": [
+   "Dumbbell Romanian Deadlift",
+   "14–18 kg each",
+   "14–18",
+   1
+  ],
+  "rfess": [
+   "Rear Foot Elevated Split Squat",
+   "8–12 kg each",
+   "8–12",
+   1
+  ],
+  "calf-raise": [
+   "Single Leg Calf Raise",
+   "Bodyweight or 8–12 kg",
+   "8–12",
+   1
+  ],
+  "glute-bridge": [
+   "Glute Bridge",
+   "Bodyweight or 16–20 kg",
+   "16–20",
+   1
+  ],
+  "reverse-lunge": [
+   "Dumbbell Reverse Lunge",
+   "8–12 kg each",
+   "8–12",
+   1
+  ],
+  "suitcase-carry": [
+   "Suitcase Carry",
+   "16–24 kg",
+   "16–24",
+   1
+  ],
+  "farmers-carry": [
+   "Farmers Carry",
+   "20–24 kg each",
+   "20–24",
+   1
+  ],
+  "kb-swing": [
+   "Russian Kettlebell Swing",
+   "16–20 kg",
+   "16–20",
+   1
+  ],
+  "hk-cable-pulldown": [
+   "Half Kneeling Single Arm Cable Pulldown",
+   "Cable stack: a weight you can do 12 with",
+   "",
+   1
+  ],
+  "cable-pushdown": [
+   "Rope Tricep Push Down",
+   "Cable: a weight you can do 15 with",
+   "",
+   1
+  ],
+  "hk-pallof": [
+   "Half Kneeling Pallof Press",
+   "Cable: light, 10 each side clean",
+   "",
+   1
+  ],
+  "copenhagen": [
+   "Bent Knee Copenhagen Plank",
    "Bodyweight",
    "",
    0
@@ -19,7 +139,7 @@
  },
  "ht": {
   "Single-arm kettlebell clean": {
-   "q": "kettlebell single arm clean",
+   "q": "functional bodybuilding single arm kettlebell clean",
    "u": "Hike the bell back, stand tall, let it settle in the rack.",
    "s": [
     "Bell between the feet, hinge and grip one handle.",
@@ -36,7 +156,7 @@
    "z": "Light grip, no jerking. Stop if the shoulder hurts."
   },
   "Kettlebell goblet reverse lunge": {
-   "q": "kettlebell goblet reverse lunge",
+   "q": "functional bodybuilding goblet reverse lunge",
    "u": "Hold the bell at your chest and step back into a lunge.",
    "s": [
     "Hold the bell by the horns at your chest.",
@@ -52,7 +172,7 @@
    "z": "Short range if knees grumble."
   },
   "Kettlebell horn curl": {
-   "q": "kettlebell horn curl",
+   "q": "functional bodybuilding kettlebell horn curls",
    "u": "Curl the bell by the horns, elbows pinned.",
    "s": [
     "Hold the bell by the horns, arms long.",
@@ -113,7 +233,7 @@
    "z": "Go only as low as is comfortable."
   },
   "incline-rear-fly": {
-   "q": "incline bench rear delt fly dumbbell",
+   "q": "functional bodybuilding incline bench dumbbell rear delt fly",
    "u": "Chest on an incline bench, light dumbbells, arms open wide.",
    "s": [
     "Set the bench to about 30°, chest on the pad.",
@@ -129,7 +249,7 @@
    "z": "Chest stays supported and head up; breathe out on each lift."
   },
   "tib-raise": {
-   "q": "tibialis raise against wall",
+   "q": "functional bodybuilding bodyweight tibialis raises",
    "u": "Back on a wall, lift your toes to strengthen the shins.",
    "s": [
     "Lean your back on a wall, feet a step out.",
@@ -143,25 +263,438 @@
    ],
    "m": "Bouncing quick half reps.",
    "z": "Easy on the shins; stop if it cramps."
+  },
+  "db-goblet-squat": {
+   "q": "functional bodybuilding DB goblet squats",
+   "u": "Squat holding one dumbbell upright at your chest.",
+   "s": [
+    "Hold one dumbbell upright by the top end, at your chest.",
+    "Feet shoulder width, toes slightly out.",
+    "Sit down between your heels for 3 s, chest up.",
+    "Pause 1 s, then stand, breathing out."
+   ],
+   "c": [
+    "Heels down",
+    "Knees follow toes",
+    "Elbows tucked under the bell"
+   ],
+   "m": "Knees caving in or chest dropping.",
+   "z": "Breathe out as you stand, never hold your breath. Stop 2 reps short."
+  },
+  "db-bench": {
+   "q": "functional bodybuilding dumbbell bench press",
+   "u": "Chest press lying on a flat bench.",
+   "s": [
+    "Lie back with dumbbells over your chest, feet flat.",
+    "Pull shoulder blades together and down.",
+    "Lower slowly to the sides of your chest.",
+    "Press up, breathing out."
+   ],
+   "c": [
+    "Elbows about 45° from your body",
+    "Wrists over elbows"
+   ],
+   "m": "Elbows flared straight out.",
+   "z": "Breathe out on the effort; never hold your breath."
+  },
+  "prone-y-raise": {
+   "q": "functional bodybuilding incline bench dumbbell y raise",
+   "u": "Light raise into a Y, chest on the bench.",
+   "s": [
+    "Lie chest-down on an incline, thumbs up.",
+    "Set shoulder blades back and down.",
+    "Raise arms forward into a Y.",
+    "Lower slowly."
+   ],
+   "c": [
+    "Very light",
+    "Thumbs up"
+   ],
+   "m": "Shrugging with the neck.",
+   "z": "Breathe out on the effort; never hold your breath."
+  },
+  "kb-sa-row": {
+   "q": "functional bodybuilding single arm kettlebell bent over row",
+   "u": "One-arm row with a hand on the bench.",
+   "s": [
+    "Hand and knee on the bench, back flat.",
+    "Let the bell hang under your shoulder.",
+    "Row it towards your hip, breathing out.",
+    "Lower slowly, then switch."
+   ],
+   "c": [
+    "Elbow to hip",
+    "No twisting"
+   ],
+   "m": "Twisting to yank it up.",
+   "z": "Breathe out on the effort; never hold your breath."
+  },
+  "incline-pushup": {
+   "q": "functional bodybuilding hands elevated push up",
+   "u": "Push-up with hands on a bench.",
+   "s": [
+    "Hands on the bench, just wider than shoulders.",
+    "Walk feet back into a straight line.",
+    "Lower your chest slowly to the bench.",
+    "Push away, breathing out."
+   ],
+   "c": [
+    "Body straight",
+    "Elbows about 45°"
+   ],
+   "m": "Hips sagging.",
+   "z": "Breathe out on the effort; never hold your breath."
+  },
+  "goblet-squat": {
+   "q": "functional bodybuilding goblet squat",
+   "u": "Squat holding a kettlebell at your chest.",
+   "s": [
+    "Hold the bell by the horns against your chest.",
+    "Stand feet shoulder-width, toes slightly out.",
+    "Sit down between your heels, chest up.",
+    "Drive through the whole foot to stand."
+   ],
+   "c": [
+    "Heels down",
+    "Knees follow toes"
+   ],
+   "m": "Knees caving in.",
+   "z": "Breathe out on the effort; never hold your breath."
+  },
+  "db-rdl": {
+   "q": "functional bodybuilding dumbbell romanian deadlift",
+   "u": "Hip hinge for hamstrings and glutes.",
+   "s": [
+    "Hold dumbbells at your thighs, feet hip-width.",
+    "Soften knees and push your hips back.",
+    "Slide the weights to mid-shin, back flat.",
+    "Drive hips forward to stand, breathing out."
+   ],
+   "c": [
+    "Hips back, not down",
+    "Weights close to legs",
+    "Eyes a little ahead"
+   ],
+   "m": "Rounding the back.",
+   "z": "Breathe out to stand; keep your head above your hips."
+  },
+  "rfess": {
+   "q": "functional bodybuilding rear foot elevated split squat",
+   "u": "Single-leg squat with the back foot on the bench.",
+   "s": [
+    "Back foot laces-down on the bench, front foot forward.",
+    "Hold the rack or light dumbbells at your sides.",
+    "Lower the back knee slowly towards the floor.",
+    "Drive through the front heel to stand, breathing out."
+   ],
+   "c": [
+    "Front heel stays down",
+    "Torso tall, slight forward lean is fine",
+    "Short stance? Step the front foot further out"
+   ],
+   "m": "Bouncing off the bottom or pushing off the back foot.",
+   "z": "Breathe out to stand; hold the rack for balance."
+  },
+  "calf-raise": {
+   "q": "functional bodybuilding single leg standing calf raise",
+   "u": "One-leg heel raise on the edge of the block.",
+   "s": [
+    "Stand on one foot on the block edge.",
+    "Hold the rack lightly for balance.",
+    "Lower the heel slowly, then rise high.",
+    "Finish the reps, then switch."
+   ],
+   "c": [
+    "Full range",
+    "Pause top and bottom"
+   ],
+   "m": "Bouncing at the bottom.",
+   "z": "Breathe out on the effort; never hold your breath."
+  },
+  "glute-bridge": {
+   "q": "functional bodybuilding glute bridges",
+   "u": "Hip lift lying on your back.",
+   "s": [
+    "Lie on your back, knees bent, feet flat.",
+    "Squeeze your glutes and lift your hips.",
+    "Pause at the top, ribs down.",
+    "Lower slowly."
+   ],
+   "c": [
+    "Push through heels",
+    "No back arch"
+   ],
+   "m": "Arching the back at the top.",
+   "z": "Breathe out on the effort; never hold your breath."
+  },
+  "reverse-lunge": {
+   "q": "functional bodybuilding dumbbell reverse lunge",
+   "u": "Step back into a lunge holding dumbbells.",
+   "s": [
+    "Stand tall holding dumbbells (or one, for offset).",
+    "Step one foot back and lower the knee.",
+    "Keep your chest tall and front heel down.",
+    "Push through the front foot to stand."
+   ],
+   "c": [
+    "Soft knee touch",
+    "Front knee over toes"
+   ],
+   "m": "Front knee caving in.",
+   "z": "Breathe out to stand; hold the rack if needed."
+  },
+  "suitcase-carry": {
+   "q": "functional bodybuilding single arm farmers carry",
+   "u": "Walk holding one weight on one side.",
+   "s": [
+    "Pick up one weight at your side.",
+    "Stand tall, shoulders level.",
+    "Walk steadily without leaning.",
+    "Switch hands halfway."
+   ],
+   "c": [
+    "Shoulders level",
+    "Brace lightly"
+   ],
+   "m": "Leaning towards the weight.",
+   "z": "Breathe normally the whole time."
+  },
+  "farmers-carry": {
+   "q": "functional bodybuilding DB farmers carry",
+   "u": "Walk holding a heavy weight in each hand.",
+   "s": [
+    "Pick up both weights with a flat back.",
+    "Stand tall, shoulders down.",
+    "Walk with short, steady steps.",
+    "Hinge or squat to set them down."
+   ],
+   "c": [
+    "Tall posture",
+    "Tight grip"
+   ],
+   "m": "Rounding the shoulders forward.",
+   "z": "Breathe normally the whole time."
+  },
+  "kb-swing": {
+   "q": "functional bodybuilding russian kettlebell swing",
+   "u": "Hip-powered swing to chest height.",
+   "s": [
+    "Stand with the bell a foot in front.",
+    "Hinge and hike it back between your legs.",
+    "Snap your hips forward to float it up.",
+    "Let it swing back and repeat."
+   ],
+   "c": [
+    "Hinge, don't squat",
+    "Arms stay relaxed"
+   ],
+   "m": "Lifting with the arms.",
+   "z": "Breathe out at the top of every swing."
+  },
+  "hk-cable-pulldown": {
+   "q": "half kneeling single arm cable lat pulldown",
+   "u": "One arm lat pull from a high cable, kneeling on one knee.",
+   "s": [
+    "Kneel side on to a high cable, inside knee down.",
+    "Take the handle, arm long, ribs down.",
+    "Pull the elbow down to your side, breathing out.",
+    "Return over 3 s until the arm is long again."
+   ],
+   "c": [
+    "Shoulder down before you pull",
+    "Hips and ribs stay square"
+   ],
+   "m": "Shrugging or twisting the body to pull.",
+   "z": "Pain free range only for the left shoulder. Breathe out as you pull, never hold your breath."
+  },
+  "cable-pushdown": {
+   "q": "functional bodybuilding rope tricep push down",
+   "u": "Triceps press down on a high cable with a rope.",
+   "s": [
+    "Stand tall facing a high cable, rope in both hands.",
+    "Elbows pinned to your sides.",
+    "Press down and spread the rope, breathing out.",
+    "Return slowly until forearms are level."
+   ],
+   "c": [
+    "Elbows stay still",
+    "Ribs down"
+   ],
+   "m": "Elbows drifting forward.",
+   "z": "Breathe out as you press."
+  },
+  "hk-pallof": {
+   "q": "functional bodybuilding half kneeling pallof press",
+   "u": "Anti rotation core press from a side on cable.",
+   "s": [
+    "Kneel side on to a chest height cable, inside knee up.",
+    "Hold the handle at your chest with both hands.",
+    "Press straight out, breathing out, resist the pull.",
+    "Hold 2 s, bring it back slowly."
+   ],
+   "c": [
+    "Hips square",
+    "Glute of the down knee squeezed"
+   ],
+   "m": "Twisting towards the cable.",
+   "z": "Breathe out on each press, never hold your breath."
+  },
+  "copenhagen": {
+   "q": "functional bodybuilding bent knee copenhagen plank",
+   "u": "Side plank with the top knee on a bench for the inner thigh.",
+   "s": [
+    "Lie on your side, top knee on the bench edge.",
+    "Forearm under your shoulder.",
+    "Lift your hips into a straight line.",
+    "Hold, breathing slowly, then lower."
+   ],
+   "c": [
+    "Hips high",
+    "Neck long"
+   ],
+   "m": "Hips sagging.",
+   "z": "Keep breathing the whole hold. Stop if the groin pinches."
+  },
+  "Cable Face Pull": {
+   "q": "functional bodybuilding cable face pull",
+   "u": "Rope pull to the face for upper back and rear shoulders.",
+   "s": [
+    "Rope at upper chest height, step back.",
+    "Pull towards your eyes, elbows high.",
+    "Squeeze 1 s, thumbs pointing back.",
+    "Return slowly, breathing in."
+   ],
+   "c": [
+    "Ribs down",
+    "Pull apart the rope"
+   ],
+   "m": "Leaning back to heave it.",
+   "z": "Pain free range for the left shoulder. Breathe out as you pull."
+  },
+  "Incline Bench Dumbbell Curl": {
+   "q": "functional bodybuilding incline bench dumbbell curl",
+   "u": "Biceps curl lying back on an incline bench.",
+   "s": [
+    "Sit back on a 45 degree bench, arms hanging.",
+    "Curl both dumbbells, elbows still.",
+    "Squeeze at the top.",
+    "Lower over 3 s."
+   ],
+   "c": [
+    "Elbows stay back",
+    "Full stretch at the bottom"
+   ],
+   "m": "Swinging the shoulders forward.",
+   "z": "Breathe out as you curl."
+  },
+  "Dumbbell Skier Swing": {
+   "q": "dumbbell skier swing",
+   "u": "Two dumbbell hinge swing, arms by your sides.",
+   "s": [
+    "Stand tall, a dumbbell in each hand.",
+    "Hinge and swing the bells back past your hips.",
+    "Snap the hips forward, bells to chest height.",
+    "Let them fall back into the next hinge."
+   ],
+   "c": [
+    "Hips drive, arms ride",
+    "Flat back"
+   ],
+   "m": "Squatting instead of hinging.",
+   "z": "Breathe out on every snap."
+  },
+  "Goblet Lateral Lunge": {
+   "q": "functional bodybuilding goblet lateral lunge",
+   "u": "Side lunge holding a bell at your chest.",
+   "s": [
+    "Hold the bell at your chest, feet wide.",
+    "Sit into one hip, other leg straight.",
+    "Push back to the middle, breathing out.",
+    "Alternate sides."
+   ],
+   "c": [
+    "Heel of the bent leg down",
+    "Chest up"
+   ],
+   "m": "Knee caving in.",
+   "z": "Breathe out as you push back."
+  },
+  "Dual Dumbbell Hang Power Clean": {
+   "q": "functional bodybuilding dual dumbbell hang power clean",
+   "u": "Dumbbells from the knees to your shoulders in one move.",
+   "s": [
+    "Dumbbells at your thighs, slight hinge.",
+    "Jump the hips forward, shrug the bells up.",
+    "Catch them on your shoulders, knees soft.",
+    "Lower to the thighs under control."
+   ],
+   "c": [
+    "Bells close to the body",
+    "Fast elbows"
+   ],
+   "m": "Curling the weights up.",
+   "z": "Breathe out on every catch. No overhead."
+  },
+  "Kettlebell Front Rack Carry": {
+   "q": "functional bodybuilding single arm kettlebell front rack carry",
+   "u": "Walk holding one bell in the rack position.",
+   "s": [
+    "Clean the bell to your chest, elbow tucked.",
+    "Stand tall, ribs down.",
+    "Walk steadily, breathing normally.",
+    "Swap hands halfway."
+   ],
+   "c": [
+    "Wrist straight",
+    "Do not lean away"
+   ],
+   "m": "Elbow flaring out.",
+   "z": "Keep breathing the whole carry."
+  },
+  "Dumbbell Box Step Over": {
+   "q": "functional bodybuilding dumbbell box step over",
+   "u": "Step up and over a bench holding dumbbells.",
+   "s": [
+    "Dumbbells by your sides, face the bench.",
+    "Step up, drive through the heel.",
+    "Step down the far side.",
+    "Turn and repeat, alternating lead leg."
+   ],
+   "c": [
+    "Whole foot on the bench",
+    "Stand tall at the top"
+   ],
+   "m": "Pushing off the back leg.",
+   "z": "Breathe out as you step up. Low bench only."
   }
  },
  "hal": {
   "Single-arm kettlebell row": "kb-sa-row",
   "Farmer's carry": "farmers-carry",
-  "Suitcase carry": "suitcase-carry"
+  "Suitcase carry": "suitcase-carry",
+  "Kettlebell Horn Curl": "Kettlebell horn curl",
+  "Hands Elevated Push Up": "incline-pushup",
+  "Single Arm Kettlebell Row": "kb-sa-row",
+  "Russian Kettlebell Swing": "kb-swing",
+  "Farmers Carry": "farmers-carry",
+  "Suitcase Carry": "suitcase-carry",
+  "Glute Bridge": "glute-bridge",
+  "Single Arm Kettlebell Clean": "Single-arm kettlebell clean",
+  "Goblet Reverse Lunge": "Kettlebell goblet reverse lunge",
+  "Front Rack Carry": "Kettlebell Front Rack Carry"
  },
  "sess": {
   "up3011": {
-   "name": "Upper · Minute Man",
+   "name": "Upper Strength · Bench + Pull",
    "short": "Upper",
-   "safe": "Beat this: 20 s spare every EMOM minute. RPE 6–7, 2 reps in reserve, breathe out on every rep. Left shoulder sore? Skip that move.",
+   "safe": "Left shoulder sore? Skip that move. Breathe out on every rep, no grinding. RPE 7, 1 to 2 reps in reserve.",
    "blocks": [
     {
      "k": "flow",
      "id": "u30wu",
      "h": "Warm-up",
      "name": "Shoulder prep – upper",
-     "note": "No forcing.",
+     "note": "Each move: time shown · sides cued.",
      "moves": [
       [
        "Wrist CARs – each side",
@@ -188,26 +721,27 @@
      "mode": "sup",
      "n": 4,
      "rr": [
-      75,
-      105
+      90,
+      120
      ],
      "unit": "Round",
-     "tid": "u30a",
+     "tid": "u30a4",
      "items": [
       {
        "x": "db-bench",
        "lab": "A1",
        "rp": 8,
-       "tp": "3110",
-       "cue": "Anchor. 20 kg each hand, 8 reps (last log 7/7/7/7, 16 Nov). Got 8/8/8/8 last Monday? Go 22 kg × 6 instead."
+       "tp": "3210",
+       "cue": "20 kg each hand. Pause 2 s on the chest. All 4 × 8 at RPE 7? Next week 22 kg."
       },
       {
-       "x": "prone-y-raise",
+       "x": "hk-cable-pulldown",
        "lab": "A2",
-       "rp": 8,
-       "tp": "2011",
+       "rp": 10,
+       "side": 1,
+       "tp": "3011",
        "sw": 15,
-       "cue": "Filler: light or no weight, thumbs up, lift to shoulder height only."
+       "cue": "10 each side, 3 s return. All left, then all right."
       }
      ]
     },
@@ -215,82 +749,54 @@
      "k": "ex",
      "h": "B · Superset",
      "mode": "sup",
-     "n": 3,
+     "n": 4,
      "rr": [
       60,
       90
      ],
      "unit": "Round",
-     "tid": "u30b",
-     "items": [
-      {
-       "x": "assisted-chinup",
-       "lab": "B1",
-       "rp": 9,
-       "tp": "3011",
-       "cue": "Anchor. 9 reps (last log 8/8/8, 16 Nov), same help from the block. All 9s clean? Next week less help."
-      },
-      {
-       "x": "hk-db-press",
-       "lab": "B2",
-       "rp": 8,
-       "side": 1,
-       "tp": "2011",
-       "sw": 15,
-       "cue": "New variation: about 12–14 kg, pain-free range only. Shoulder grumbles? Do incline push-ups instead. All left, then all right."
-      }
-     ]
-    },
-    {
-     "k": "ex",
-     "h": "C · Superset",
-     "mode": "sup",
-     "n": 3,
-     "rr": [
-      45,
-      75
-     ],
-     "unit": "Round",
-     "tid": "u30c",
+     "tid": "u30b4",
      "items": [
       {
        "x": "cs-row",
-       "lab": "C1",
+       "lab": "B1",
        "rp": 10,
-       "tp": "2111",
-       "cue": "Anchor. 17.5 kg, 10 reps (last log 8/8/8, 16 Nov). If 20 kg × 8 felt clean last week, stay on 20 kg."
+       "tp": "2112",
+       "cue": "17.5 kg each hand (20 kg if last week was easy). Squeeze 2 s at the top."
       },
       {
-       "x": "incline-rear-fly",
-       "lab": "C2",
-       "rp": 15,
+       "x": "cable-pushdown",
+       "lab": "B2",
+       "rp": 12,
        "tp": "2011",
        "sw": 15,
-       "cue": "5 kg each hand, 15 reps (last log 12). Squeeze the shoulder blades."
+       "cue": "Pick a weight you could do 14 times. Elbows pinned to your sides."
       }
      ]
     },
     {
-     "k": "emom",
-     "id": "u30em",
-     "h": "EMOM 60 s × 6",
-     "name": "Bell and push-up EMOM",
-     "note": "Start each minute on the beep. Steady pace, RPE 5–6.",
-     "rounds": 2,
-     "win": 60,
-     "cycle": [
-      "Kettlebell horn curl ×10 + Incline push-up ×8",
-      "Single-arm kettlebell row · left",
-      "Single-arm kettlebell row · right"
+     "k": "timer",
+     "id": "u30pump",
+     "h": "Steady",
+     "name": "Pump Density AMRAP 7:00",
+     "amrap": 1,
+     "note": "Moderate pace, RPE 7.",
+     "segs": [
+      [
+       "WORK",
+       420,
+       "Pump density"
+      ]
      ],
      "list": [
-      "Kettlebell horn curl – ×10",
-      "Incline push-up – ×8",
-      "Single-arm kettlebell row – ×10 each side"
+      "Cable Face Pull – ×15",
+      "Incline Bench Dumbbell Curl – ×10",
+      "Hands Elevated Push Up – ×10"
      ],
      "small": [
-      "16 kg bell. Rest for what is left of each minute.",
-      "Beat this: 20 s spare at the end of every minute."
+      "Round: face pull ×15 · curl ×10 · push up ×10.",
+      "Curl with 8 to 10 kg. Rest only as needed, tap +1 round.",
+      "Beat this: 5 rounds."
      ]
     },
     {
@@ -298,7 +804,7 @@
      "id": "u30cd",
      "h": "Cool-down",
      "name": "Active stretch – upper",
-     "note": "Breathe out into each stretch.",
+     "note": "Each move: time shown · sides cued.",
      "moves": [
       [
        "Doorway/rack chest stretch – each side",
@@ -313,7 +819,7 @@
    ]
   },
   "bk3011": {
-   "name": "Backup · Upper (16 kg KB + Bench) 5",
+   "name": "Backup · Upper Strength (Kettlebell + Bench)",
    "short": "Upper",
    "g0": 100,
    "safe": "Less kit: the 16 kg kettlebell, bench and bars. RPE 6–7, breathe out on every press and pull, stop 2 reps short (2 RIR).",
@@ -391,12 +897,13 @@
        "cue": "Hands on the bench, body straight."
       },
       {
-       "x": "assisted-chinup",
+       "x": "hk-cable-pulldown",
        "lab": "B2",
-       "rp": 6,
-       "tp": "3010",
+       "rp": 10,
+       "tp": "3011",
        "sw": 15,
-       "cue": "Easier than the main session: 6 reps, feet on the block."
+       "cue": "Cable or a band from a high anchor. 10 each side, 3 s return. All left, then all right.",
+       "side": 1
       }
      ]
     },
@@ -420,16 +927,16 @@
    ]
   },
   "pr0112": {
-   "name": "Progression 6K by Feel",
+   "name": "Threshold Run · 4 × 6:00",
    "short": "Run",
-   "safe": "Starts easy, finishes moderate. Never all-out: a few words only at the end. On hills keep the effort, let the pace drop.",
+   "safe": "Threshold is moderate, RPE 7: a few words only, never all out. On hills keep the effort and let the pace drop.",
    "blocks": [
     {
      "k": "flow",
      "id": "r01wu",
      "h": "Warm-up",
      "name": "Dynamic stretch – run",
-     "note": "Smooth and easy.",
+     "note": "Each move: time shown · sides cued.",
      "moves": [
       [
        "Leg swings – front to back",
@@ -452,56 +959,61 @@
     },
     {
      "k": "tm",
-     "id": "r01e",
+     "id": "r01e4",
      "h": "Steady",
      "name": "Easy run",
      "note": "Easy run, RPE 3–4.",
-     "sec": 840,
+     "sec": 720,
      "phase": "JOG",
      "counter": 1,
      "small": [
-      "Conversational, about 4/10. Walk whenever needed.",
-      "Assault Runner: no incline. Easy about 9.5–9.8 km per hour."
+      "Chat in full sentences. Walk whenever needed.",
+      "Assault Runner easy: 9.5–9.8 km per hour, 6:10–6:20 per km."
      ]
     },
     {
-     "k": "tm",
-     "id": "r01s",
-     "h": "Steady",
-     "name": "Steady run",
-     "note": "Steady run, RPE 5–6.",
-     "sec": 600,
-     "phase": "STEADY",
+     "k": "iv",
+     "id": "r01st4",
+     "h": "Intervals",
+     "name": "Strides 4 × 0:20 / 0:40",
+     "note": "Each round: 0:20 work · 0:40 walk. Moderate pace, RPE 7.",
+     "n": 4,
+     "work": 20,
+     "rest": 40,
+     "wl": "moderate",
+     "rl": "walk",
      "small": [
-      "Short sentences only, about 5–6/10.",
-      "Assault Runner: about 10.5–11 km per hour, between easy and tempo."
+      "Quick and relaxed, never a sprint. Walk back."
      ]
     },
     {
-     "k": "tm",
-     "id": "r01m",
-     "h": "Steady",
-     "name": "Moderate run",
-     "note": "Moderate run, RPE 7.",
-     "sec": 360,
-     "phase": "STEADY",
+     "k": "iv",
+     "id": "r01ci4",
+     "h": "Intervals",
+     "name": "Cruise intervals 4 × 6:00",
+     "note": "Each round: 6:00 work · 1:00 easy. Moderate pace, RPE 7.",
+     "n": 4,
+     "work": 360,
+     "rest": 60,
+     "wl": "moderate",
+     "rl": "easy run",
      "small": [
-      "A few words only, about 7/10, still in control.",
-      "Assault Runner: about 11.8 km per hour, last week's tempo.",
-      "Beat this: the last 6 minutes feel strong, not ragged."
+      "Threshold: a few words only, same effort every rep.",
+      "Assault Runner: 11.8 km per hour, about 5:05 per km.",
+      "Outside on hills, go by effort, not pace.",
+      "Beat this: rep 4 matches rep 1."
      ]
     },
     {
      "k": "tm",
-     "id": "r01c",
+     "id": "r01c4",
      "h": "Steady",
      "name": "Easy run home",
      "note": "Easy run, RPE 3–4.",
-     "sec": 360,
+     "sec": 480,
      "phase": "JOG",
      "small": [
-      "About 6 km in all. Log the total on the Actual card.",
-      "Then stretch calves, hamstrings and hips."
+      "About 8 km in all. Log the total on the Actual card."
      ]
     },
     {
@@ -510,7 +1022,7 @@
    ]
   },
   "bk0112": {
-   "name": "Backup · Easy 5 km Run (Tue)",
+   "name": "Backup · Easy Run 5 km (Tue)",
    "short": "Run",
    "g0": 100,
    "safe": "Just an easy 5 km today. Walk whenever needed. Easy pace, RPE 3–4.",
@@ -549,7 +1061,7 @@
    ]
   },
   "mob0212": {
-   "name": "Recovery · Hips + Upper Back Reset",
+   "name": "Recovery · Hips + Upper Back",
    "short": "Mobility",
    "rest": 1,
    "safe": "Recovery day. Slow controlled moves and gentle holds – no head-down positions, no forcing, breathe slowly.",
@@ -557,14 +1069,14 @@
     {
      "k": "rest",
      "name": "Recovery day",
-     "note": "Rest, or do the optional 12-min flow. Hook: do it straight after your morning coffee."
+     "note": "Rest, or the optional flow after your morning coffee."
     },
     {
      "k": "flow",
      "id": "m02",
      "h": "Flow",
      "name": "Hips + upper back reset",
-     "note": "New flow. 10 s set-up only on position changes.",
+     "note": "Each move: time shown · sides cued.",
      "moves": [
       [
        "Standing hip CARs – each side",
@@ -600,7 +1112,7 @@
    ]
   },
   "bk0212": {
-   "name": "Backup · Easy Row 15 (Wed)",
+   "name": "Backup · Easy Row 15 min",
    "short": "Row",
    "g0": 100,
    "safe": "Only if you feel like moving. Very light rowing, nasal breathing. Easy pace, RPE 3–4.",
@@ -622,16 +1134,16 @@
    ]
   },
   "lo0312": {
-   "name": "Lower · The Chipper",
+   "name": "Lower Strength · Squat + Hinge",
    "short": "Lower",
-   "safe": "Beat this: chipper done inside 10:00, all steady. No heavy spinal loading. RPE 6–7, breathe out on the effort, 2 reps in reserve.",
+   "safe": "Moderate day before the echo. Breathe out as you stand. RPE 6–7, 2 reps in reserve.",
    "blocks": [
     {
      "k": "flow",
      "id": "l03wu",
      "h": "Warm-up",
      "name": "Hip prep – lower",
-     "note": "No forcing.",
+     "note": "Each move: time shown · sides cued.",
      "moves": [
       [
        "Ankle rocks – each side",
@@ -656,87 +1168,82 @@
      "k": "ex",
      "h": "A · Superset",
      "mode": "sup",
-     "n": 3,
+     "n": 4,
      "rr": [
       60,
       90
      ],
      "unit": "Round",
-     "tid": "l03a",
+     "tid": "l03a4",
      "items": [
       {
-       "x": "rfess",
+       "x": "db-goblet-squat",
        "lab": "A1",
        "rp": 8,
-       "side": 1,
-       "tp": "3110",
-       "cue": "Anchor. 10 kg each hand, 8 each side (last log 7/7/7, 10 Nov). All 8s clean? Next week 12 kg. All left, then all right."
+       "tp": "3111",
+       "cue": "One 20 kg dumbbell at your chest. All 4 × 8 at RPE 6–7? Next time 22 kg."
       },
       {
-       "x": "tib-raise",
+       "x": "hk-pallof",
        "lab": "A2",
-       "rp": 15,
-       "tp": "2011",
+       "rp": 10,
+       "side": 1,
+       "tp": "1021",
        "sw": 15,
-       "cue": "Filler: back to the wall, lift the toes, lower slowly."
+       "cue": "Press out, hold 2 s, breathe out. All left, then all right."
       }
      ]
     },
     {
      "k": "ex",
-     "h": "B · Superset",
+     "h": "B · Straight sets",
      "mode": "sup",
-     "n": 3,
+     "n": 4,
      "rr": [
       60,
       90
      ],
-     "unit": "Round",
-     "tid": "l03b",
+     "unit": "Set",
+     "tid": "l03b4",
      "items": [
       {
        "x": "db-rdl",
        "lab": "B1",
        "rp": 8,
        "tp": "3111",
-       "cue": "Anchor. Up to 20 kg each hand, 8 reps (last log 17.5 kg × 10/10/10, 10 Nov). Head above hips, breathe out as you stand."
-      },
-      {
-       "x": "calf-raise",
-       "lab": "B2",
-       "rp": 12,
-       "side": 1,
-       "tp": "2111",
-       "sw": 15,
-       "cue": "Single leg on a step, 1 s pause at the top. All left, then all right."
+       "cue": "20 kg each hand. Pause 1 s at mid shin. Head above hips."
       }
      ]
     },
     {
-     "k": "timer",
-     "id": "l03ch",
-     "h": "Steady",
-     "name": "Chipper 10:00 cap",
-     "note": "Work down the list once. Steady pace, RPE 5–6.",
-     "segs": [
-      [
-       "WORK",
-       600,
-       "Chipper"
-      ]
+     "k": "ex",
+     "h": "C · Superset",
+     "mode": "sup",
+     "n": 2,
+     "rr": [
+      45,
+      75
      ],
-     "list": [
-      "Kettlebell swing – ×30",
-      "Reverse lunge – ×10 each side",
-      "Farmer's carry – 100 m",
-      "Glute bridge – ×20",
-      "Suitcase carry – 40 m each side",
-      "Bodyweight squat – ×20"
-     ],
-     "small": [
-      "30 swings, 10 reverse lunges each side, 100 m farmer's carry, 20 glute bridges, 40 m suitcase carry each side, 20 squats.",
-      "16 kg bell for swings and suitcase carry; dumbbells for the farmer's carry. Break sets whenever you like.",
-      "Beat this: done inside 10:00. Note your time in Notes."
+     "unit": "Round",
+     "tid": "l03c4",
+     "items": [
+      {
+       "x": "rfess",
+       "lab": "C1",
+       "rp": 8,
+       "side": 1,
+       "tp": "3110",
+       "cue": "10 kg each hand. All left, then all right."
+      },
+      {
+       "x": "copenhagen",
+       "lab": "C2",
+       "rp": 20,
+       "ru": "s",
+       "side": 1,
+       "sw": 15,
+       "cue": "Bent knee on the bench, 20 s each side. Keep breathing."
+      }
      ]
     },
     {
@@ -744,7 +1251,7 @@
      "id": "l03cd",
      "h": "Cool-down",
      "name": "Active stretch – lower",
-     "note": "Breathe out into each stretch.",
+     "note": "Each move: time shown · sides cued.",
      "moves": [
       [
        "Couch stretch – each side",
@@ -759,7 +1266,7 @@
    ]
   },
   "bk0312": {
-   "name": "Backup · Lower (Light) 5",
+   "name": "Backup · Lower Strength (Light)",
    "short": "Lower",
    "g0": 100,
    "safe": "Lower energy, light loads, no spinal loading. RPE 6, breathe out on the effort, hold the rack for balance.",
@@ -865,7 +1372,7 @@
    ]
   },
   "hd0412": {
-   "name": "Rest · Hospital Day",
+   "name": "Rest Day · Hospital",
    "short": "Rest",
    "rest": 1,
    "safe": "Hospital appointment today. Rest. Optional easy walk or gentle stretch later only if you feel fine.",
@@ -873,14 +1380,14 @@
     {
      "k": "rest",
      "name": "Rest day",
-     "note": "Hospital appointment at 11:15. Leave by 10:15. No training today. Hydrate and eat normally."
+     "note": "Hospital at 11:15, leave by 10:15. No training today."
     },
     {
      "k": "flow",
      "id": "h04",
      "h": "Flow",
-     "name": "Gentle stretch (optional, later)",
-     "note": "Only if you feel fine. Gentle holds, no forcing.",
+     "name": "Gentle stretch (optional)",
+     "note": "Each move: time shown · sides cued.",
      "moves": [
       [
        "Doorway/rack chest stretch – each side",
@@ -904,7 +1411,7 @@
    ]
   },
   "bk0412": {
-   "name": "Backup · Easy Walk 20 (Fri)",
+   "name": "Backup · Easy Walk 20 min",
    "short": "Walk",
    "g0": 100,
    "safe": "Only later in the day and only if you feel fine. Easy walk, nasal breathing. Easy pace, RPE 3–4.",
@@ -922,16 +1429,16 @@
    ]
   },
   "kb0512": {
-   "name": "Bell AMRAP + Strides 5K",
-   "short": "KB",
-   "safe": "One 16 kg kettlebell. Breathe out on every rep, 2 RIR, RPE 6–7. Strides are relaxed and fast, never a sprint.",
+   "name": "Full Body Conditioning",
+   "short": "Full",
+   "safe": "Breathe out on every rep, never hold your breath. Strides relaxed, never a sprint. Moderate, RPE 7, 1 to 2 reps in reserve.",
    "blocks": [
     {
      "k": "flow",
      "id": "k05wu",
      "h": "Warm-up",
      "name": "Kettlebell warm-up",
-     "note": "Slow and smooth with the 16 kg bell.",
+     "note": "Each move: time shown · sides cued.",
      "moves": [
       [
        "Kettlebell hip hinge drill",
@@ -953,69 +1460,89 @@
      "phase": "WARM-UP"
     },
     {
+     "k": "emom",
+     "id": "k05ev4",
+     "h": "Every 2:00 × 5",
+     "name": "Skier swing + lateral lunge",
+     "note": "Each 2:00: swing → lunge, rest = time left. Moderate, RPE 7.",
+     "rounds": 5,
+     "win": 120,
+     "cycle": [
+      "Skier swing ×12 + lateral lunge ×5"
+     ],
+     "list": [
+      "Dumbbell Skier Swing – ×12",
+      "Goblet Lateral Lunge – ×5 each side"
+     ],
+     "small": [
+      "Swing: two 12 to 14 kg dumbbells. Lunge: the 16 kg kettlebell.",
+      "Lunge ×5 each side.",
+      "Beat this: 30 s spare in every round."
+     ]
+    },
+    {
      "k": "timer",
-     "id": "k05am",
+     "id": "k05am4",
      "h": "Steady",
-     "name": "Bell AMRAP 10:00",
+     "name": "AMRAP 12:00",
      "amrap": 1,
-     "note": "Steady pace, RPE 5–6.",
+     "note": "Moderate pace, RPE 7.",
      "segs": [
       [
        "WORK",
-       600,
-       "Bell AMRAP"
+       720,
+       "AMRAP"
       ]
      ],
      "list": [
-      "Single-arm kettlebell clean – ×5 each side",
-      "Kettlebell goblet reverse lunge – ×5 each side",
-      "Kettlebell swing – ×10"
+      "Dual Dumbbell Hang Power Clean – ×8",
+      "Dumbbell Box Step Over – ×10",
+      "Front Rack Carry – 30 m each side"
      ],
      "small": [
-      "Round: clean ×5 each side, goblet reverse lunge ×5 each side, swing ×10.",
-      "10 min, as many smooth rounds as you can. Tap +1 round each time.",
-      "Beat this: your score is the rounds. Every rep tidy."
+      "Round: 8 cleans · 10 step overs · 30 m carry each side.",
+      "Cleans: 12 to 14 kg each hand. Carry: the 16 kg kettlebell.",
+      "Beat this: more rounds, every rep tidy. Tap +1 round."
      ]
     },
     {
      "k": "tm",
-     "id": "k05a",
+     "id": "k05a4",
      "h": "Steady",
      "name": "Easy run",
      "note": "Easy run, RPE 3–4.",
-     "sec": 1200,
+     "sec": 720,
      "phase": "JOG",
      "counter": 1,
      "small": [
-      "Outside on a flat stretch if you can. Walk whenever needed."
+      "Flat stretch if you can. Walk whenever needed."
      ]
     },
     {
      "k": "iv",
-     "id": "k05st",
+     "id": "k05st4",
      "h": "Intervals",
      "name": "Strides 6 × 0:20 / 1:00",
      "note": "Each round: 0:20 work · 1:00 rest. Moderate pace, RPE 7.",
-     "small": [
-      "Build up smoothly, tall and relaxed, never a sprint. Walk back.",
-      "Beat this: stride 6 as smooth as stride 1."
-     ],
      "n": 6,
      "work": 20,
      "rest": 60,
      "wl": "moderate",
-     "rl": "walk"
+     "rl": "walk",
+     "small": [
+      "Tall and relaxed, never a sprint. Walk back."
+     ]
     },
     {
      "k": "tm",
-     "id": "k05c",
+     "id": "k05c4",
      "h": "Steady",
      "name": "Easy run home",
      "note": "Easy run, RPE 3–4.",
-     "sec": 480,
+     "sec": 300,
      "phase": "JOG",
      "small": [
-      "About 5 km in all. Log the total on the Actual card."
+      "About 3.5 km in all. Log the total on the Actual card."
      ]
     },
     {
@@ -1023,7 +1550,7 @@
      "id": "k05cd",
      "h": "Cool-down",
      "name": "Active stretch",
-     "note": "Breathe out into each stretch.",
+     "note": "Each move: time shown · sides cued.",
      "moves": [
       [
        "Couch stretch – each side",
@@ -1041,7 +1568,7 @@
    ]
   },
   "bk0512": {
-   "name": "Backup · Easy 5 km Run Only (Sat)",
+   "name": "Backup · Easy Run 5 km (Sat)",
    "short": "Run",
    "g0": 100,
    "safe": "No kettlebell today: just the easy 5 km. Walk whenever needed. Easy pace, RPE 3–4.",
@@ -1080,7 +1607,7 @@
    ]
   },
   "lr0612": {
-   "name": "New Route Long Easy 7K",
+   "name": "Long Run 7 km",
    "short": "Run",
    "safe": "Long and easy: conversational the whole way. Walk whenever needed. Easy pace, RPE 3–4.",
    "blocks": [
@@ -1089,7 +1616,7 @@
      "id": "s06wu",
      "h": "Warm-up",
      "name": "Dynamic stretch – run",
-     "note": "Smooth and easy.",
+     "note": "Each move: time shown · sides cued.",
      "moves": [
       [
        "Leg swings – front to back",
@@ -1114,7 +1641,7 @@
      "k": "tm",
      "id": "s06run",
      "h": "Steady",
-     "name": "Long easy run 7 km",
+     "name": "Long run 7 km",
      "note": "Easy run, RPE 3–4.",
      "sec": 2700,
      "phase": "JOG",
@@ -1130,7 +1657,7 @@
      "id": "s06cd",
      "h": "Cool-down",
      "name": "Hip reset",
-     "note": "Breathe out into each stretch.",
+     "note": "Each move: time shown · sides cued.",
      "moves": [
       [
        "Calf stretch on block – each side",
@@ -1153,7 +1680,7 @@
    ]
   },
   "bk0612": {
-   "name": "Backup · Easy Walk + Stretch 5",
+   "name": "Backup · Easy Walk + Stretch",
    "short": "Walk",
    "g0": 100,
    "safe": "Lowest energy option. Easy walk, then gentle holds – no forcing, no head-down positions. Easy pace, RPE 3–4.",
