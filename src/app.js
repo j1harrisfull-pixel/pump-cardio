@@ -511,9 +511,16 @@ var EFFORT=/\b(easy|steady|moderate)\b/i;
 // banned terms (paces, combined effort words, unsafe moves); spelt in pieces so the app source itself never contains them
 var BANNED=new RegExp(["\\bhard\\b","min\\/"+"km","km\\/"+"h","\\/500 ?"+"m","drag "+"factor","moderate-"+"hard","steady-"+"hard","easy-"+"steady","barbell","back squat","conventional deadlift","snatch","handstand","headstand","inverted","valsalva"].join("|"),"i");
 var BANNED2=new RegExp(["\\b[Bb]ri"+"sk\\b","\\bj"+"og\\b"].join("|"));  // effort words we never use (case sensitive: JOG is a clock phase)
+// pc-v82: a session may carry intensity "easy" or "moderate" (a tag on the Week row and the session top; "hard" stays out, medical).
+var INTENS=["easy","moderate"];
+function iTag(S){S=S&&(S.base||S);var v=S&&!S.rest&&INTENS.indexOf(S.intensity)>=0?S.intensity:"";return v?v.charAt(0).toUpperCase()+v.slice(1):"";}
+// pc-v82: an Assault Runner line may show speed and pace; the check drops those tokens only from strings that name the
+// Assault Runner, so a pace or speed anywhere else is still rejected (units spelt in pieces, like BANNED).
+var AR_PACE=new RegExp("\\d+(?:[.,]\\d+)?(?:\\s*[–-]\\s*\\d+(?:[.,]\\d+)?)?\\s*km\\"+"/h|\\d+:\\d\\d(?:\\s*[–-]\\s*\\d+:\\d\\d)?\\s*min\\"+"/"+"km","g");
+function arPace(key,v){return typeof v=="string"&&/Assault Runner/.test(v)?v.replace(AR_PACE,""):v;}
 var PHASES=["READY","WORK","REST","WARM-UP","EASY","STEADY","JOG","FLOW","STRETCH","MOBILITY","FINISH","COOL-DOWN","WALK"];
 // pc-v81: the one fixed format (docs/week-schema.md). Every key not listed here is an error, so a typo never passes silently.
-var WK_KEYS={top:"v week title notes x ht hal sess days ri rin ris",sess:"name short safe g0 rest quick blocks",day:"main backup quick",item:"x lab rp tp cue sw ru side",
+var WK_KEYS={top:"v week title notes x ht hal sess days ri rin ris",sess:"name short safe g0 rest quick intensity blocks",day:"main backup quick",item:"x lab rp tp cue sw ru side",
  T:"k id h name note small list counter amrap",flow:"moves phase dir",tm:"sec phase",iv:"n work rest wl rl",core:"rounds moves rest",emom:"rounds win cycle",timer:"segs",
  ex:"k h mode n rr unit tid items note fill gn",fields:"k dist",rest:"k name note"};
 function wkKeys(o,list,where,err){if(!o||typeof o!="object"||Array.isArray(o)){err(where+" must be an object.");return;}var ok=list.split(" ");Object.keys(o).forEach(function(q){if(ok.indexOf(q)<0)err(where+": unknown key \""+q+"\" (see docs/week-schema.md).");});}
@@ -522,6 +529,7 @@ function validateWeek(w){var E=[],W=[],info={sess:0,days:0,how:0};var err=functi
  if(!w||typeof w!="object"||Array.isArray(w))return {errors:["Not a week object."],warnings:[],info:info};
  wkKeys(w,WK_KEYS.top,"week",err);if(!w.sess||typeof w.sess!="object"||Array.isArray(w.sess))return {errors:E.concat(["sess must be an object of sessions."]),warnings:W,info:info};if(!w.days||typeof w.days!="object"||Array.isArray(w.days))return {errors:E.concat(["days must be an object of dates."]),warnings:W,info:info};
  Object.keys(w.sess).forEach(function(k){var S=w.sess[k];if(!/^[a-z0-9]+$/.test(k))err("Session id \""+k+"\": use lower case letters and digits only.");wkKeys(S,WK_KEYS.sess,"sess."+k,err);if(S&&!Array.isArray(S.blocks))err("sess."+k+": blocks must be a list.");else if(S)S.blocks.forEach(function(b,i){wkBlockKeys(b,"sess."+k+" block "+(i+1),err);if(b&&Array.isArray(b.items))b.items.forEach(function(it,j){wkKeys(it,WK_KEYS.item,"sess."+k+" block "+(i+1)+" item "+(j+1),err);});});});
+ Object.keys(w.sess).forEach(function(k){var S=w.sess[k];if(!S||S.intensity==null)return;if(S.intensity=="hard")err("sess."+k+": intensity \"hard\" is not used (medical); use easy or moderate.");else if(INTENS.indexOf(S.intensity)<0)err("sess."+k+": intensity must be easy or moderate.");});
  Object.keys(w.days).forEach(function(d){wkKeys(w.days[d],WK_KEYS.day,"days."+d,err);});
  Object.keys(w.ri||{}).forEach(function(k){Object.keys(w.ri[k]||{}).forEach(function(id){wkBlockKeys(w.ri[k][id],"ri."+k+"."+id,err);});});
  if(E.length)return {errors:E,warnings:W,info:info};
@@ -533,7 +541,7 @@ function validateWeek(w){var E=[],W=[],info={sess:0,days:0,how:0};var err=functi
  Object.keys(w.x||{}).forEach(function(k){var x=w.x[k];if(!Array.isArray(x)||x.length<4||typeof x[0]!="string")err("x."+k+" must be [name, suggested, range, weighted 0/1].");else if(!HH[k])err("x."+k+" ("+x[0]+") has no How-to (ht."+k+").");});
  Object.keys(w.ht||{}).forEach(function(k){var h=w.ht[k];if(!h||!h.u||!Array.isArray(h.s)||!h.s.length)err("ht."+k+" needs u (summary) and s (steps).");else{h.s.forEach(function(t){if(String(t).split(/\s+/).length>12)warn("ht."+k+": step over 12 words: "+t);});info.how++;}});
  var ids=Object.keys(B.sess);info.sess=ids.length;if(!ids.length)err("No sessions (sess).");
- ids.forEach(function(k){var S=B.sess[k],txt=JSON.stringify(w.sess[k]);if(SESS[k]&&!(WEEKS[mon]&&WEEKS[mon].ids.indexOf(k)>=0))err("Session id "+k+" already exists in the app; use a new id.");
+ ids.forEach(function(k){var S=B.sess[k],txt=JSON.stringify(w.sess[k],arPace);if(SESS[k]&&!(WEEKS[mon]&&WEEKS[mon].ids.indexOf(k)>=0))err("Session id "+k+" already exists in the app; use a new id.");
   if(!S.name)err(k+": name missing.");if(!S.short)err(k+": short (week strip label) missing.");if(!S.rest&&!S.safe)err(k+": safe (safety line) missing.");if(S.safe&&S.safe.length>160)err(k+": safe is over 160 characters.");
   if(S.safe&&!/breathe out|breath/i.test(S.safe)&&S.blocks.some(function(b){return b.k=="ex";}))warn(k+": strength session, safety line does not mention breathing out.");
   if(BANNED.test(txt))err(k+": contains a banned term ("+BANNED.exec(txt)[0]+").");else if(BANNED2.test(txt))err(k+": contains a banned effort word ("+BANNED2.exec(txt)[0]+"); use easy, steady or moderate.");
@@ -928,7 +936,7 @@ function itemByGi(S,gi){var a=items(S);for(var i=0;i<a.length;i++)if(a[i].gi==gi
 function renderPanel(){var S=S_(sel),m=mode(sel);if(!S)return;$("acts").hidden=!!S.rest;$("rstw").hidden=!!S.rest;
 $("safe1").textContent=S.safe;document.querySelector(".safe .stop").hidden=!!S.tbc;$("panel").classList.toggle("ro",m=="future");
 var lg=!S.rest?logFor(sel,S.name):null,lab=sdl(sel);
-$("dnote").textContent=(m=="future"?"Planned · "+lab:m=="past"?(S.rest?"":lg?"Logged · ":extraFor(sel)>=0?"Extra logged · ":"Not logged · ")+lab:(lg?"Logged today":"Today"))+(lg&&lg.min?" · "+lg.min+" min":S.tot>0&&!S.tbc?" · "+(S.est?"≈ ":"")+Math.round(S.tot/60)+" min":"")+(srcOf(sel)!=sel?" · Moved from "+sdl(srcOf(sel)).split(" ")[0]:"");
+$("dnote").textContent=(m=="future"?"Planned · "+lab:m=="past"?(S.rest?"":lg?"Logged · ":extraFor(sel)>=0?"Extra logged · ":"Not logged · ")+lab:(lg?"Logged today":"Today"))+(lg&&lg.min?" · "+lg.min+" min":S.tot>0&&!S.tbc?" · "+(S.est?"≈ ":"")+Math.round(S.tot/60)+" min":"")+(srcOf(sel)!=sel?" · Moved from "+sdl(srcOf(sel)).split(" ")[0]:"");var itg=$("itag");if(itg){var iv=subLog(sel)?"":iTag(S);itg.textContent=iv;itg.hidden=!iv;}
 $("fin").textContent=lg?"Update log":"Finish workout";
 var o=LS.get("wo_plan",{})||{},hasBk=!!(bkOf(sel)&&SESS[bkOf(sel)]&&o[sel]!="Rest"&&sel>LEGACY_END&&!doOf(sel)),on=altOn(sel);$("dctl").hidden=!(hasBk||m=="today"||m=="future")||!!S.tbc;
 var hasQ=!!(qkOf(sel)&&SESS[qkOf(sel)]&&o[sel]!="Rest"&&!doOf(sel)),qo=qOn(sel);$("qk").hidden=!hasQ;if(hasQ){$("qk").textContent=qo?"↩ Back to main: "+SESS[baseSid(sel)].name:"Quick option: "+SESS[qkOf(sel)].name;$("qk").classList.toggle("on",qo);$("dctl").hidden=false;}
@@ -967,7 +975,7 @@ function wlist(m){var el=$("wlist");if(!el||!TABS)return;var h="",dots="",none=w
   var lkm=lg&&!sk?kmS(lg.km):"";if(sl)sm='<small>'+(sl.min?sl.min+' min · ':'')+'instead of '+esc(sl.plan||S.name)+'</small>';else if(lg&&!sk)sm='<small>'+(lkm?lkm+' · ':'')+(lg.min?lg.min+' min':'logged')+(lg.plan&&!lg.sub?" · instead of "+esc(lg.plan):"")+mv+'</small>';else if(planned&&S.tot>0)sm='<small>'+(S.est?"≈ ":"")+Math.round(S.tot/60)+' min'+dfl+mv+'</small>';else if(mv)sm='<small>'+mv.slice(3)+'</small>';
   var dc=lg&&!sk||xi>=0?"done":sk?"skip":!S||S.rest||S.tbc?"rest":k==today?"today":md=="past"?"miss":"fut";
   dots+='<span class="wd1 '+dc+'"><i></i><b>'+dl.charAt(0)+'</b></span>';
-  h+='<div class="wrow'+(k==today?" today":"")+(S&&S.rest?" rest":"")+'" data-d="'+k+'"><button type="button" class="wmain"><span class="wd">'+dl+'<b>'+d.getDate()+'</b></span><span class="wn"><span class="wt">'+esc(sl?sl.sub:S?S.name:"–")+'</span>'+sm+'</span>'+(st?'<span class="ws '+cl+'">'+st+'</span>':'')+'</button>'+(dayMenu(k).length?'<button type="button" class="wmore" data-wm="'+k+'" aria-label="Actions for '+dl+'">'+DOTS+'</button>':'<span class="wmore z"></span>')+'</div>';}
+  h+='<div class="wrow'+(k==today?" today":"")+(S&&S.rest?" rest":"")+'" data-d="'+k+'"><button type="button" class="wmain"><span class="wd">'+dl+'<b>'+d.getDate()+'</b></span><span class="wn"><span class="wt">'+esc(sl?sl.sub:S?S.name:"–")+'</span>'+(!sl&&iTag(S)?'<span class="itag">'+iTag(S)+'</span>':'')+sm+'</span>'+(st?'<span class="ws '+cl+'">'+st+'</span>':'')+'</button>'+(dayMenu(k).length?'<button type="button" class="wmore" data-wm="'+k+'" aria-label="Actions for '+dl+'">'+DOTS+'</button>':'<span class="wmore z"></span>')+'</div>';}
  h='<div class="wdots" aria-hidden="true">'+dots+'</div>'+(none?'<div class="wnp"><b>Nothing planned for this week yet.</b> Ask Health &amp; Fitness for the week file, then Settings on the Today screen, Import week. You can still log any activity: tap a day.</div>':'')+h+(weekChanged(wkDays(m))?'<button type="button" class="wedit" id="wreset">Reset week to plan</button>':'');
  if(el.__h!==h){el.innerHTML=h;el.__h=h;}
  if(TAB=="week"&&!isOpen){var sun=addDays(m,6),w=weekOff==0?weekRows(1)[0]:null;$("ttl").textContent=weekOff==0?"This week":weekOff==1?"Next week":weekOff==-1?"Last week":"Week of "+sdl(m).replace(/^\w+ /,"");

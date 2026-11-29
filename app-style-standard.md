@@ -68,7 +68,9 @@ The Now/Next bar shows the round's moves with reps (e.g. "Swing ×5, Clean ×3, 
 | **hard** | 8+ | – | **not used** (medical) |
 
 - Strength and kettlebell blocks state `RPE 6–7` with 2 reps in reserve (the safety line), and need no effort word.
-- No numeric paces (min/km, km/h, /500 m, drag factor). Stroke rate (s/m) and damper go in small print only.
+- Allowed effort words: **easy, steady, moderate**, each used on its own with its band, so allowed RPE values run 1 to 7. **hard** (RPE 8+) stays out (medical) and combined words ("moderate to hard") are never used.
+- No numeric paces (min/km, km/h, /500 m, drag factor), **except Assault Runner lines** (pc-v82): they may show speed and pace together, speed first, e.g. `Assault Runner 10–11 km/h · 5:30–6:00 min/km. Steady pace, RPE 5–6.` Stroke rate (s/m) and damper go in small print only.
+- A session may carry an intensity tag (pc-v82): `Easy` or `Moderate`, a small outlined pill after the name on the Week row and beside the date line at the top of the session. Sessions without one show no tag.
 - *(Superseded: the pc-v27 draft used overlapping bands, easy 3–6 / steady 6–7 / moderate 7. Section 12's R3 rows were generated against that draft, so re-check every effort phrase against the table above.)*
 
 ## 7. Terminology

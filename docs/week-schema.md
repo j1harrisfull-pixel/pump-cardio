@@ -26,8 +26,11 @@ already logged changes only the plan, not the log.
 - Safety (hard rules): RPE 6–7 for strength, stop 2 reps short (2 RIR); no RPE 8+ and no "hard"; no breath holding;
   no head down or inverted positions; no barbell, back squat, conventional deadlift or snatch. Strength sessions say
   breathe out in `safe`.
-- Effort words only, always with the RPE band: **easy RPE 3–4**, **steady RPE 5–6**, **moderate RPE 7**. Not "brisk" or
-  "jog" (JOG is only a clock phase). No paces or speeds (no min/km, km/h, /500 m, drag factor).
+- Effort words allowed: **easy**, **steady**, **moderate**, one word on its own, always with its RPE band: **easy RPE 3–4**,
+  **steady RPE 5–6**, **moderate RPE 7**. RPE 1 to 7 is allowed. **hard** and RPE 8 or above are rejected (medical, not
+  used), and so are combined words ("moderate to hard", "easy-steady"). Not "brisk" or "jog" (JOG is only a clock phase).
+- No paces or speeds (no min/km, km/h, /500 m, drag factor), **except on Assault Runner lines** (pc-v82): a line that
+  names the Assault Runner may show speed and pace, for example `Assault Runner 10–11 km/h · 5:30–6:00 min/km`.
 - Distances in km for runs, m for rows (PM5) and carries. Rower work in Concept2 PM5 format with stroke rate in s/m.
 - Every exercise id and every move name in a flow, circuit or EMOM resolves to a How-to (`ht`, or an existing one).
 - Run instead blocks keep exactly the same total seconds as the block they replace.
@@ -57,6 +60,7 @@ Warnings (shown, not blocking): How-to steps over 12 words, timed blocks without
 | `g0` | backups | `100` for a backup, `200` for a quick option (keeps their ticks apart from the main session) |
 | `rest` | rest sessions | `1` |
 | `quick` | no | `1` marks a quick option session |
+| `intensity` | no | `"easy"` or `"moderate"` (pc-v82): a small tag on the Week row and at the top of the session. `"hard"` is rejected (not used, medical). Files without it load as before |
 
 ## Blocks
 Timed blocks (`flow`, `tm`, `iv`, `core`, `emom`, `timer`) share these keys: `k`, `id` (unique), `h` (header type),
