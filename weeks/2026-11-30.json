@@ -1,11 +1,22 @@
 {
- "hal": {
-  "Single-arm kettlebell row": "kb-sa-row"
- },
  "v": 1,
  "week": "2026-11-30",
  "title": "Week 8 · Minute Man, Chipper, Strides",
  "notes": "Built Sun 29 Nov by the Health & Fitness bot. Last week of this anchor block. Fri 4 Dec is a hospital day: rest.",
+ "x": {
+  "incline-rear-fly": [
+   "Incline rear-delt fly",
+   "4–6 kg each",
+   "4–6",
+   1
+  ],
+  "tib-raise": [
+   "Tibialis raise (back to wall)",
+   "Bodyweight",
+   "",
+   0
+  ]
+ },
  "ht": {
   "Single-arm kettlebell clean": {
    "q": "kettlebell single arm clean",
@@ -100,7 +111,44 @@
    ],
    "m": "Heels lifting.",
    "z": "Go only as low as is comfortable."
+  },
+  "incline-rear-fly": {
+   "q": "incline bench rear delt fly dumbbell",
+   "u": "Chest on an incline bench, light dumbbells, arms open wide.",
+   "s": [
+    "Set the bench to about 30°, chest on the pad.",
+    "Head up in line, arms hanging, small bend at elbows.",
+    "Open the arms out wide, thumbs forward.",
+    "Pause, lower slowly, breathe out as you lift."
+   ],
+   "c": [
+    "Light weights, slow reps",
+    "Shoulders away from ears"
+   ],
+   "m": "Shrugging or swinging the weights up.",
+   "z": "Chest stays supported and head up; breathe out on each lift."
+  },
+  "tib-raise": {
+   "q": "tibialis raise against wall",
+   "u": "Back on a wall, lift your toes to strengthen the shins.",
+   "s": [
+    "Lean your back on a wall, feet a step out.",
+    "Legs straight, lift your toes as high as you can.",
+    "Pause, then lower slowly.",
+    "Breathe out as you lift."
+   ],
+   "c": [
+    "Slow lowering",
+    "Heels stay down"
+   ],
+   "m": "Bouncing quick half reps.",
+   "z": "Easy on the shins; stop if it cramps."
   }
+ },
+ "hal": {
+  "Single-arm kettlebell row": "kb-sa-row",
+  "Farmer's carry": "farmers-carry",
+  "Suitcase carry": "suitcase-carry"
  },
  "sess": {
   "up3011": {
