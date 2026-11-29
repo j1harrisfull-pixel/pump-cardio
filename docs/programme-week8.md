@@ -13,12 +13,12 @@ Fri 4 Dec 11:15: Friday is a rest day (optional gentle stretch later), Thursday'
 No illness or tiredness reported. New medication noted by James 23 Nov ("doesn't affect fitness"); hospital limits stay.
 
 ## Why it's varied
-- Mon: EMOM back with new moves (horn curl + incline push-up, single-arm kettlebell row by side); new accessories
+- Mon: EMOM back with new moves (6 min: horn curl + incline push-up, single-arm kettlebell row by side); new accessories
   (prone Y-raise filler, half-kneeling press, rear-delt fly to 15).
 - Tue: **progression run by feel** (14 min easy → 10 min steady → 6 min moderate → 6 min easy, ≈6 km), replacing last
   week's Tempo Triple. Assault Runner guide speeds from week 7 (easy 9.5–9.8, tempo 11.8 km per hour; steady in between).
 - Thu: **chipper** (30 swings, 10 reverse lunges each side, 100 m farmer's carry, 20 glute bridges, 40 m suitcase carry
-  each side, 20 squats, 10:00 cap) after anchors + tibialis raise, single-leg calf raise, paused goblet squat, dead bug.
+  each side, 20 squats, 10:00 cap) after anchors + tibialis raise, single-leg calf raise.
 - Sat: **Bell AMRAP 10:00** (single-arm clean, goblet reverse lunge, swing; new kettlebell moves vs last week's press /
   deadlift / front-rack squat) then easy 5 km with **6 × 0:20 strides**.
 - Sun: **long easy 7 km** on a new route (he runs 5–12 km; 11.9 km logged 18 Nov).

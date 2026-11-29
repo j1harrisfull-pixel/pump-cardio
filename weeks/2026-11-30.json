@@ -273,10 +273,10 @@
     {
      "k": "emom",
      "id": "u30em",
-     "h": "EMOM 60 s × 9",
+     "h": "EMOM 60 s × 6",
      "name": "Bell and push-up EMOM",
      "note": "Start each minute on the beep. Steady pace, RPE 5–6.",
-     "rounds": 3,
+     "rounds": 2,
      "win": 60,
      "cycle": [
       "Kettlebell horn curl ×10 + Incline push-up ×8",
@@ -709,36 +709,6 @@
        "tp": "2111",
        "sw": 15,
        "cue": "Single leg on a step, 1 s pause at the top. All left, then all right."
-      }
-     ]
-    },
-    {
-     "k": "ex",
-     "h": "C · Superset",
-     "mode": "sup",
-     "n": 2,
-     "rr": [
-      45,
-      75
-     ],
-     "unit": "Round",
-     "tid": "l03c",
-     "items": [
-      {
-       "x": "goblet-squat",
-       "lab": "C1",
-       "rp": 8,
-       "tp": "3210",
-       "cue": "16 kg bell, 2 s pause at the bottom, breathe out as you stand."
-      },
-      {
-       "x": "dead-bug",
-       "lab": "C2",
-       "rp": 6,
-       "side": 1,
-       "tp": "3011",
-       "sw": 15,
-       "cue": "Lower back stays on the floor. Breathe out as you reach."
       }
      ]
     },
