@@ -2,7 +2,7 @@
  "v": 1,
  "week": "2026-11-30",
  "title": "Week 8 · Three quality days: bench + pull, cruise intervals, full body",
- "notes": "Built Sun 29 Nov by the Health & Fitness bot; v4 29 Nov: three quality sessions (Mon upper, Tue threshold run, Sat full body), Thu moderate lower before the echo. Fri 4 Dec hospital day: rest.",
+ "notes": "Built Sun 29 Nov by the Health & Fitness bot; v4 29 Nov: three quality sessions (Mon upper, Tue threshold run, Sat full body), Thu moderate lower before the echo. Fri 4 Dec: home kettlebell squat + hinge flow after the echo, 20 min, one light bell.",
  "x": {
   "incline-rear-fly": [
    "Incline Bench Dumbbell Rear Delt Fly",
@@ -135,6 +135,42 @@
    "Bodyweight",
    "",
    0
+  ],
+  "kb-halo": [
+   "Kettlebell Halo",
+   "Your kettlebell",
+   "",
+   1
+  ],
+  "hip-hinge": [
+   "Hip Hinge",
+   "Your kettlebell",
+   "",
+   1
+  ],
+  "tempo-goblet-squat": [
+   "Tempo Goblet Squat",
+   "Your kettlebell",
+   "",
+   1
+  ],
+  "sl-kb-rdl": [
+   "Single Leg Kettlebell RDL",
+   "Your kettlebell",
+   "",
+   1
+  ],
+  "hk-kb-chop": [
+   "Half Kneeling Kettlebell Chop",
+   "Your kettlebell",
+   "",
+   1
+  ],
+  "suitcase-march": [
+   "Suitcase March",
+   "Your kettlebell",
+   "",
+   1
   ]
  },
  "ht": {
@@ -666,6 +702,102 @@
    ],
    "m": "Pushing off the back leg.",
    "z": "Breathe out as you step up. Low bench only."
+  },
+  "kb-halo": {
+   "q": "functional bodybuilding kettlebell halo",
+   "u": "Slow bell circle around your head.",
+   "s": [
+    "Hold the bell upside down by the horns.",
+    "Circle it slowly around your head.",
+    "Keep it close, ribs down.",
+    "Reverse direction each rep."
+   ],
+   "c": [
+    "Ribs down",
+    "Light bell"
+   ],
+   "m": "Arching the lower back.",
+   "z": "Breathe steadily; keep your head still and level."
+  },
+  "hip-hinge": {
+   "q": "functional bodybuilding hip hinge",
+   "u": "Push your hips back and stand tall again.",
+   "s": [
+    "Hold the bell at your chest, feet hip width.",
+    "Soften your knees and push your hips back.",
+    "Keep a long spine, head above your hips.",
+    "Drive the hips forward to stand, breathing out."
+   ],
+   "c": [
+    "Hips back, not down",
+    "Long spine"
+   ],
+   "m": "Rounding the back.",
+   "z": "Breathe out as you stand; never hold your breath."
+  },
+  "tempo-goblet-squat": {
+   "q": "functional bodybuilding goblet squat",
+   "u": "Goblet squat with a slow lower and a pause.",
+   "s": [
+    "Hold the bell by the horns at your chest.",
+    "Feet shoulder width, toes slightly out.",
+    "Sit down for 3 s, then pause 2 s at the bottom.",
+    "Stand, breathing out."
+   ],
+   "c": [
+    "Heels down",
+    "Knees follow toes"
+   ],
+   "m": "Dropping into the squat or cutting the pause.",
+   "z": "Breathe out as you stand, never hold your breath. Stop 2 reps short."
+  },
+  "sl-kb-rdl": {
+   "q": "functional bodybuilding single leg kettlebell rdl",
+   "u": "One-leg hip hinge, bell in the standing-leg hand.",
+   "s": [
+    "Hold the bell on the same side as the standing leg.",
+    "Soften the standing knee and push your hips back.",
+    "Let the free leg reach behind, hips square.",
+    "Stand tall, breathing out, then switch legs."
+   ],
+   "c": [
+    "Hips square",
+    "Bell close to the standing leg"
+   ],
+   "m": "Twisting open at the hips.",
+   "z": "Breathe out as you stand; keep your head above your hips."
+  },
+  "hk-kb-chop": {
+   "q": "functional bodybuilding half kneeling kettlebell chop",
+   "u": "Half kneeling diagonal chop from hip to opposite shoulder.",
+   "s": [
+    "Kneel on one knee, hips square, tall torso.",
+    "Hold the bell by the horns at your back hip.",
+    "Lift it diagonally to above the opposite shoulder.",
+    "Turn through your upper back, then lower slowly."
+   ],
+   "c": [
+    "Hips stay square",
+    "Breathe out as you lift"
+   ],
+   "m": "Twisting the hips or leaning the torso.",
+   "z": "Breathe out as you lift; never hold your breath. Stop if the shoulder hurts."
+  },
+  "suitcase-march": {
+   "q": "functional bodybuilding suitcase march",
+   "u": "March on the spot, bell in one hand at your side.",
+   "s": [
+    "Hold the bell at your side, arm long.",
+    "Stand tall, shoulders level, ribs down.",
+    "Lift your knees slowly, one at a time.",
+    "Switch hands each round."
+   ],
+   "c": [
+    "Stay tall",
+    "Don't lean"
+   ],
+   "m": "Leaning towards the bell or rushing the knees.",
+   "z": "Breathe normally the whole time."
   }
  },
  "hal": {
@@ -681,7 +813,15 @@
   "Glute Bridge": "glute-bridge",
   "Single Arm Kettlebell Clean": "Single-arm kettlebell clean",
   "Goblet Reverse Lunge": "Kettlebell goblet reverse lunge",
-  "Front Rack Carry": "Kettlebell Front Rack Carry"
+  "Front Rack Carry": "Kettlebell Front Rack Carry",
+  "Kettlebell Halo": "kb-halo",
+  "Goblet Squat": "goblet-squat",
+  "Hip Hinge": "hip-hinge",
+  "Tempo Goblet Squat": "tempo-goblet-squat",
+  "Kettlebell Swing": "kb-swing",
+  "Single Leg Kettlebell RDL": "sl-kb-rdl",
+  "Half Kneeling Kettlebell Chop": "hk-kb-chop",
+  "Suitcase March": "suitcase-march"
  },
  "sess": {
   "up3011": {
@@ -1410,6 +1550,110 @@
     }
    ]
   },
+  "hk0412": {
+   "name": "Home Kettlebell · Squat + Hinge Flow",
+   "short": "Home",
+   "safe": "Stop if dizzy, a headache, chest pain or anything feels off. Breathe out on the effort, no breath holding. Moderate, RPE 7, 2 reps in reserve.",
+   "blocks": [
+    {
+     "k": "flow",
+     "id": "hk04wu",
+     "h": "Warm-up",
+     "name": "Kettlebell warm-up",
+     "note": "2 rounds: 5 halo each way, 5 goblet squats with a hold at the bottom, 5 hip hinges. Your kettlebell.",
+     "moves": [
+      [
+       "Kettlebell Halo",
+       60
+      ],
+      [
+       "Goblet Squat",
+       60
+      ],
+      [
+       "Hip Hinge",
+       60
+      ]
+     ],
+     "phase": "WARM-UP"
+    },
+    {
+     "k": "emom",
+     "id": "hk04ev",
+     "h": "Every 2:00 × 4",
+     "name": "Tempo goblet squat + swing",
+     "note": "Each 2:00: squat → swing, rest = time left. Moderate, RPE 7.",
+     "rounds": 4,
+     "win": 120,
+     "cycle": [
+      "Tempo goblet squat ×8 + swing ×15"
+     ],
+     "list": [
+      "Tempo Goblet Squat – ×8",
+      "Kettlebell Swing – ×15"
+     ],
+     "small": [
+      "Squat: 3 s lower, 2 s pause at the bottom. Your kettlebell.",
+      "Breathe out as you stand and at the top of every swing.",
+      "Rest for whatever is left of the 2:00."
+     ]
+    },
+    {
+     "k": "emom",
+     "id": "hk04em",
+     "h": "EMOM 60 s × 6",
+     "name": "Single leg RDL + goblet reverse lunge",
+     "note": "Start each minute on the beep. Moderate, RPE 7.",
+     "rounds": 3,
+     "win": 60,
+     "cycle": [
+      "Single Leg Kettlebell RDL ×8 each side",
+      "Goblet Reverse Lunge ×8 each side"
+     ],
+     "list": [
+      "Single Leg Kettlebell RDL – ×8 each side",
+      "Goblet Reverse Lunge – ×8 each side"
+     ],
+     "small": [
+      "Odd minutes: RDL, bell in the same-side hand as the standing leg.",
+      "Even minutes: lunges, 2 s pause at the bottom, bell at your chest.",
+      "Your kettlebell. Breathe out as you stand."
+     ]
+    },
+    {
+     "k": "core",
+     "id": "hk04fin",
+     "h": "Circuit × 3",
+     "name": "Chop + suitcase march",
+     "note": "3 rounds, about 3 min, steady pace. Moderate, RPE 7.",
+     "rounds": 3,
+     "moves": [
+      [
+       "Half Kneeling Kettlebell Chop",
+       30,
+       5,
+       0
+      ],
+      [
+       "Suitcase March",
+       30,
+       5,
+       0
+      ]
+     ],
+     "rest": 5,
+     "list": [
+      "Half Kneeling Kettlebell Chop – ×6 each side",
+      "Suitcase March – 30 s"
+     ],
+     "small": [
+      "Each round: 6 chops each side, then 30 s suitcase march on the spot.",
+      "Chop: from the back hip, diagonally up to above the opposite shoulder. Hips square, breathe out as you lift.",
+      "Switch march hand each round. Your kettlebell."
+     ]
+    }
+   ]
+  },
   "bk0412": {
    "name": "Backup · Easy Walk 20 min",
    "short": "Walk",
@@ -1740,7 +1984,7 @@
    "backup": "bk0312"
   },
   "2026-12-04": {
-   "main": "hd0412",
+   "main": "hk0412",
    "backup": "bk0412"
   },
   "2026-12-05": {
