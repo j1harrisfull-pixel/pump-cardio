@@ -688,7 +688,7 @@ function emomHTML(pl){var h='<div class="emp">';pl.cycle.forEach(function(g){h+=
  if(pl.reps>1)h+='<div class="emr">Repeat this '+numw(pl.p)+' minute cycle '+numw(pl.reps)+' times.</div>';h+='<div class="emr">Start each group on the minute. Rest for whatever remains of that minute.</div></div>';return h;}
 function moveList(b){if(b.list)return b.list;if(b.groups)return b.groups.map(function(g){return g[0]+": "+g[1].map(function(m){return m[1]+" ×"+m[2];}).join(", ");});return null;}
 function findT(S,id){var r=null;S.blocks.forEach(function(b){b=VB(b);if(b.k=="timer"&&b.id==id){r={label:b.name||b.h,kind:kindOf(b),segs:b.segs,list:moveList(b),amrap:b.amrap?1:0,score:kindOf(b)=="every"?1:0};if(r.kind=="emom"){var pl=emomPlan(b);if(pl){r.plan=pl;r.list=emomLines(pl);}}}if(b.timer&&b.timer.id==id)r={label:b.h,kind:b.mode=="every"?"every":"emom",segs:b.timer.segs,list:b.items.map(emomLab)};if(b.k=="ex"&&"rest:"+b.rk==id)r={label:b.unit+" "+Math.min(P(sel)[b.rk]||1,b.n)+" of "+b.n,segs:[["REST",b.rest]],max:b.n,nopre:1};});return r;}
-function startT(id){var m=mode(sel);if(m=="future"||m=="pre")return;var S=S_(sel),def=S&&findT(S,id);if(!def)return;unlock();var d=sel,s=P(d);
+function startT(id){if(T&&T.min&&T.id==id&&T.date==sel){tMin(false);return;}var m=mode(sel);if(m=="future"||m=="pre")return;var S=S_(sel),def=S&&findT(S,id);if(!def)return;unlock();var d=sel,s=P(d);
 if(!s.start&&!LS.get("wo_runstart_"+d,null)){s.start=Date.now();LS.set("wo_"+d,s);}
 keepAudio(true);T={id:id,label:def.label,kind:def.kind||"one",segs:def.nopre?def.segs:[["READY",10,"Get ready"]].concat(def.segs),pre:def.nopre?0:1,list:def.list||null,amrap:def.amrap||0,score:def.score||0,plan:def.plan||null,rounds:0,max:def.max,t0:Date.now(),date:d};$("bar").classList.remove("locked");lockLab(false);$("peek").hidden=true;LS.set("wo_timer",T);lastI=-1;lastL=-1;lastTick=Date.now();if(RT)stopRest();wake();loop();}
 function segStart(i){var a=0;for(var j=0;j<i;j++)a+=T.segs[j][1];return a;}
@@ -700,6 +700,11 @@ var LOCKC='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="c
 function lockLab(on){var b=$("tlock");if(!b)return;if(TABS)b.innerHTML=(on?LOCKC:LOCKO)+(on?"Locked · tap to unlock":"Lock");else b.textContent=on?"🔒 Locked":"🔓 Lock";}
 function sd(s){return String(s).replace(/each hand/g,"each side");}  // pc-v64: sides always read "each side" on the clock
 function sct(){var el=$("sct");if(!el)return;if(!T||!TABS){el.hidden=true;return;}var d=T.date,s=P(d),st=+LS.get("wo_runstart_"+d,0)||s.start||0;el.hidden=!st;if(!st)return;var en=s.end&&s.end>=st?s.end:0;el.textContent="Session "+(en?"paused ":"")+hms((en||Date.now())-st)+(LAP&&LAP.d==d&&!en?" · lap "+hms(Date.now()-LAP.t):"");}
+// pc-v86: "Workout" (top left of the full screen clock) hides the clock and keeps the timer running; a bar above the tab bar
+// shows it (phase, move, time left) and Open brings the clock back, opening the day first if needed. Tabs layout only.
+function tMin(on){if(!T)return;if(on){T.min=1;$("stq").hidden=true;}else{delete T.min;if(TABS&&(!isOpen||sel!=T.date))openDay(T.date);}LS.set("wo_timer",T);lastI=-1;lastL=-1;loop();}
+function tminUI(){var el=$("tmini");if(!el)return;var on=!!(T&&T.min&&TABS);el.hidden=!on;if(!on)return;var ph=$("ph").textContent,nw=$("now").textContent.split("\n")[0];
+ $("tmt").textContent=$("time").textContent;$("tml").textContent=(ph&&ph!="WORK"?ph.charAt(0)+ph.slice(1).toLowerCase()+" · ":"")+(nw||T.label)+(T.pa?" · paused":"");}
 function stopT(){T=null;LS.del("wo_timer");relWake();$("stq").hidden=true;$("bar").classList.remove("show","ask","locked");lockLab(false);}
 function doneT(noTick){var t=T;T=null;LS.del("wo_timer");relWake();$("bar").classList.remove("ask");var p=P(t.date);if(noTick){$("bar").classList.remove("show");if(isOpen)renderPanel();return;}
 if(t.id.indexOf("rest:")==0){var rk=t.id.slice(5),c=+p[rk]||1;if(c<(t.max||3))p[rk]=c+1;else p[rk]=c;}else if(t.amrap||t.score){scSheet(t);}else p.s[t.id]=1;LS.set("wo_"+t.date,p);
@@ -750,8 +755,8 @@ function sclk(){var el=$("sclk");if(!el)return;var q=sclkState(),r=isOpen?R(sel)
  else{h='<button type="button" class="sc_t" data-sc="lap" aria-label="Lap"><span class="si">'+SI("timer")+'</span> <b>'+hms(Date.now()-q.st)+'</b>'+(LAP&&LAP.d==sel?'<span class="lap">lap '+hms(Date.now()-LAP.t)+'</span>':'')+'</button><button type="button" class="sc_x" data-sc="stop" aria-label="Stop the session clock">'+SI("stop")+'</button>';cls="sclk run";}
  el.hidden=!h;if(el.className!=cls)el.className=cls;if(el.__h!==h){el.innerHTML=h;el.__h=h;}}
 function loop(){var now=Date.now(),gap=now-lastTick;lastTick=now;restTick(gap);sndUI();sclk();sct();
-if(!T){if(!$("stq").hidden)$("stq").hidden=true;if(hideAt&&now>hideAt){hideAt=0;$("bar").classList.remove("show");}return;}
-$("bar").classList.add("show");hideAt=0;$("tpause").textContent=T.pa?"Resume":"Pause";$("bar").classList.toggle("paused",!!T.pa);var s=tstate();$("cname").textContent=T.label;$("tround").hidden=!T.amrap;$("trn").textContent=T.rounds||0;
+if(!T){tminUI();if(!$("stq").hidden)$("stq").hidden=true;if(hideAt&&now>hideAt){hideAt=0;$("bar").classList.remove("show");}return;}
+if(T.ask&&T.min)delete T.min;$("bar").classList.toggle("show",!(T.min&&TABS));hideAt=0;tminUI();$("tpause").textContent=T.pa?"Resume":"Pause";$("bar").classList.toggle("paused",!!T.pa);var s=tstate();$("cname").textContent=T.label;$("tround").hidden=!T.amrap;$("trn").textContent=T.rounds||0;
 if(s.i>=T.segs.length){if(gap>2500||T.ask||document.hidden){T.ask=1;LS.set("wo_timer",T);$("bar").classList.add("ask");$("ph").textContent="FINISHED WHILE LOCKED";$("ph").className="";$("now").textContent="Mark done?";$("time").textContent="0:00";$("sub").textContent=T.label;return;}doneT();return;}
 $("cctr").textContent=ctr(s.i);var cpi=$("cpi");if(cpi)cpi.style.width=Math.min(100,Math.max(0,(tnow()-T.t0)/10/dur(T.segs)))+"%";
 var g=T.segs[s.i];if(s.i!=lastI){if(lastI!=-2){beep(988,.6);flash("bar");if(lastI>=0)cue("change");}lastI=s.i;var rd=g[0]=="READY",rs=g[0]=="REST";$("ph").textContent=rd?"GET READY":rs?"REST":"WORK";$("ph").className=rd?"ready":rs?"rest":"work";
@@ -1199,7 +1204,7 @@ $("prev").onclick=function(){if(!this.disabled){weekOff--;week();}};$("next").on
 $("ed").onclick=function(){editing=!editing;this.textContent=editing?"Done":"Edit plan";week();layout();};
 $("swd").onclick=function(){swapping=!swapping;swA=null;week();};
 $("swreset").onclick=function(){resetWeek();swapping=false;swA=null;all();$("swh").textContent="Week order reset.";};
-$("close").onclick=closeP;$("stop").onclick=function(){if(TABS)$("stq").hidden=false;else stopT();};$("stqy").onclick=stopT;$("stqn").onclick=function(){$("stq").hidden=true;};$("sct").onclick=function(){if(!T)return;var d=T.date,s=P(d);if(s.end)return;LAP=LAP&&LAP.d==d?null:{d:d,t:Date.now()};sct();};$("tpause").onclick=tPause;$("tback").onclick=tBack;$("tnext").onclick=tNext;
+$("close").onclick=closeP;$("tmin").onclick=function(){tMin(true);};$("tmini").onclick=function(){tMin(false);};$("stop").onclick=function(){if(TABS)$("stq").hidden=false;else stopT();};$("stqy").onclick=stopT;$("stqn").onclick=function(){$("stq").hidden=true;};$("sct").onclick=function(){if(!T)return;var d=T.date,s=P(d);if(s.end)return;LAP=LAP&&LAP.d==d?null:{d:d,t:Date.now()};sct();};$("tpause").onclick=tPause;$("tback").onclick=tBack;$("tnext").onclick=tNext;
 $("tqy").onclick=function(){doneT();};
 $("tlock").onclick=function(){var on=$("bar").classList.toggle("locked");lockLab(on);};
 $("ctop").onclick=function(){if(!T)return;var pk=$("peek");if(pk.hidden){var a=T.list||T.segs.filter(isWork).map(segLab).filter(function(x,i,arr){return arr.indexOf(x)==i;});pk.innerHTML=a.slice(0,8).map(esc).join("<br>");}pk.hidden=!pk.hidden;};
