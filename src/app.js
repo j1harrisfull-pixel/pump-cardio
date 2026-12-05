@@ -1103,7 +1103,10 @@ var PLK=["wo_daymap","wo_plan","wo_alt","wo_ri","wo_quick","wo_do"],DMK=null;
 function wkDays(k){var m=monOf(k),o=[];for(var i=0;i<7;i++)o.push(addDays(m,i));return o;}
 function snapPlan(){var s={};PLK.forEach(function(n){s[n]=LS.get(n,null);});return s;}
 function restorePlan(s){PLK.forEach(function(n){if(s[n]==null)LS.del(n);else LS.set(n,s[n]);});all();}
-function planToast(msg,snap){toast(msg,{label:"Undo",fn:function(){restorePlan(snap);toast("Undone.");}});}
+// pc-v85: plan changes show their toast at the top (it no longer covers the rows that changed) and the changed days glow briefly
+function planToast(msg,snap,ds){flashDays(ds);toast(msg,{label:"Undo",fn:function(){restorePlan(snap);toast("Undone.",null,{top:1});flashDays(ds);}},{top:1});}
+function flashDays(ds){if(!ds||!ds.length)return;clearTimeout(flashDays.t);var sel0=function(){return [].slice.call(document.querySelectorAll("#wlist .wrow.flash"));};sel0().forEach(function(r){r.classList.remove("flash");});
+ ds.forEach(function(d){var r=document.querySelector('#wlist .wrow[data-d="'+d+'"]');if(r)r.classList.add("flash");});flashDays.t=setTimeout(function(){sel0().forEach(function(r){r.classList.remove("flash");});},1400);}
 function dn3(k){return sdl(k).split(" ")[0];}
 function nameOf(k){var S=S_(k);return S?S.name:"Rest";}
 function doOf(k){var d=LS.get("wo_do",{});return d&&typeof d=="object"&&typeof d[k]=="string"&&SESS[d[k]]?d[k]:null;}
@@ -1120,12 +1123,12 @@ function doList(k){k=k||today;var out=[],own=baseSid(k),bk=bkOf(k);if(bk&&SESS[b
  wkDays(k).forEach(function(d){if(d==k||d<SD||d<=LEGACY_END)return;var b=baseSid(d),S=b&&SESS[b];if(!S||S.rest||S.tbc||b==own)return;out.push({d:d,id:b,S:S,done:!!logFor(d,S.name)});});return out;}
 function moveContent(a0,b0){swapDays(a0,b0);["wo_plan","wo_alt","wo_ri","wo_quick"].forEach(function(n){var o=LS.get(n,{});if(!o||typeof o!="object")o={};var va=o[a0],vb=o[b0];delete o[a0];delete o[b0];if(vb!=null)o[a0]=vb;if(va!=null)o[b0]=va;LS.set(n,o);});}
 function planDone(){$("dms").classList.remove("show");if(isOpen)closeP();else all();}
-function doMove(k,t){var snap=snapPlan(),n1=nameOf(k),n2=nameOf(t),rest2=!!(S_(t)&&S_(t).rest);moveContent(k,t);planDone();planToast("Moved "+n1+" to "+dn3(t)+"."+(rest2?"":" "+n2+" is now on "+dn3(k)+"."),snap);}
-function setRest(k,on){var snap=snapPlan(),o=LS.get("wo_plan",{})||{};if(on)o[k]="Rest";else delete o[k];LS.set("wo_plan",o);planDone();var S2=on?null:S_(k);planToast(on?dn3(k)+" is now a rest day.":dn3(k)+" is back to "+(S2?S2.name:"its session")+".",snap);}
+function doMove(k,t){var snap=snapPlan(),n1=nameOf(k),n2=nameOf(t),rest2=!!(S_(t)&&S_(t).rest);moveContent(k,t);planDone();planToast("Moved "+n1+" to "+dn3(t)+"."+(rest2?"":" "+n2+" is now on "+dn3(k)+"."),snap,[k,t]);}
+function setRest(k,on){var snap=snapPlan(),o=LS.get("wo_plan",{})||{};if(on)o[k]="Rest";else delete o[k];LS.set("wo_plan",o);planDone();var S2=on?null:S_(k);planToast(on?dn3(k)+" is now a rest day.":dn3(k)+" is back to "+(S2?S2.name:"its session")+".",snap,[k]);}
 function setDo(k,id){var snap=snapPlan(),d=LS.get("wo_do",{})||{};if(id)d[k]=id;else delete d[k];LS.set("wo_do",d);
  if(id){["wo_alt","wo_ri","wo_quick"].forEach(function(n){var q=LS.get(n,{});if(q&&q[k]){delete q[k];LS.set(n,q);}});var o=LS.get("wo_plan",{})||{};if(o[k]=="Rest"){delete o[k];LS.set("wo_plan",o);}}
- planDone();var S3=S_(k),dw=k==today?"today":dn3(k);planToast(id?(k==today?"Today":dn3(k))+" is "+(S3?S3.name:"another session")+". Your plan for "+dw+" is unchanged.":"Back to the plan for "+dw+".",snap);}
-function setBk(k,on){var snap=snapPlan();if(on){var d=LS.get("wo_do",{})||{};if(d[k]){delete d[k];LS.set("wo_do",d);}var o=LS.get("wo_plan",{})||{};if(o[k]=="Rest"){delete o[k];LS.set("wo_plan",o);}var q=LS.get("wo_quick",{})||{};if(q[k]){delete q[k];LS.set("wo_quick",q);}}setAlt(k,on);planDone();var S5=S_(k);planToast(on?(k==today?"Today":dn3(k))+" is the backup: "+(S5?S5.name:"")+".":"Back to "+(S5?S5.name:"the plan")+".",snap);}
+ planDone();var S3=S_(k),dw=k==today?"today":dn3(k);planToast(id?(k==today?"Today":dn3(k))+" is "+(S3?S3.name:"another session")+". Your plan for "+dw+" is unchanged.":"Back to the plan for "+dw+".",snap,[k]);}
+function setBk(k,on){var snap=snapPlan();if(on){var d=LS.get("wo_do",{})||{};if(d[k]){delete d[k];LS.set("wo_do",d);}var o=LS.get("wo_plan",{})||{};if(o[k]=="Rest"){delete o[k];LS.set("wo_plan",o);}var q=LS.get("wo_quick",{})||{};if(q[k]){delete q[k];LS.set("wo_quick",q);}}setAlt(k,on);planDone();var S5=S_(k);planToast(on?(k==today?"Today":dn3(k))+" is the backup: "+(S5?S5.name:"")+".":"Back to "+(S5?S5.name:"the plan")+".",snap,[k]);}
 function weekChanged(days){var m=LS.get("wo_daymap",{})||{},o=LS.get("wo_plan",{})||{};return days.some(function(d){return (typeof m[d]=="string"&&m[d]!=d)||o[d]=="Rest";});}
 function resetWeekPlan(days){var snap=snapPlan(),m=LS.get("wo_daymap",{})||{},o=LS.get("wo_plan",{})||{},kept=0,seen={},lockd=function(d){return !!dayLock(d);};
  days.forEach(function(d){if(seen[d]||typeof m[d]!="string"||m[d]==d)return;var cy=[d],x=m[d];seen[d]=1;while(x&&x!=d&&cy.indexOf(x)<0){cy.push(x);seen[x]=1;x=m[x];}
@@ -1311,7 +1314,7 @@ $("im_chk").onclick=function(){var w;IMW=null;$("im_ok").hidden=true;try{w=JSON.
  h+=v.warnings.map(function(m){return '<div class="warn">! '+esc(m)+'</div>';}).join("");$("im_r").innerHTML=h;};
 function weekDays(w){var B=null;try{B=buildWeek(w);}catch(e){}return Object.keys(w.days||{}).sort().map(function(d){var dd=w.days[d]||{},S=(B&&B.sess[dd.main])||SESS[dd.main];return sdl(d).split(" ")[0]+" "+(S?S.short||S.name:dd.main||"?")+(dd.backup?" (+ backup)":"");}).join(" · ");}
 $("im_ok").onclick=function(){if(!IMW)return;var m=LS.get("wo_weeks",{});if(!m||typeof m!="object")m={};m[IMW.week]=IMW;LS.set("wo_weeks",m);LS.set("wo_flash",{week:IMW.week,msg:"Week of "+sdl(IMW.week)+" saved · "+weekDays(IMW)});location.reload();};
-function toast(msg,act){var t=$("toast");if(!t)return;t.textContent=msg;t.classList.toggle("act",!!act);if(act){var b=document.createElement("button");b.type="button";b.className="tact";b.textContent=act.label;b.onclick=function(){t.classList.remove("show");act.fn();};t.appendChild(b);}t.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove("show");},6000);}
+function toast(msg,act,o){var t=$("toast");if(!t)return;t.textContent=msg;t.classList.toggle("act",!!act);t.classList.toggle("top",!!(o&&o.top)&&TABS);if(act){var b=document.createElement("button");b.type="button";b.className="tact";b.textContent=act.label;b.onclick=function(){t.classList.remove("show");act.fn();};t.appendChild(b);}t.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove("show");},6000);}
 $("wks").addEventListener("click",function(e){var b=e.target.closest("[data-rmw]");if(!b)return;if(!confirm("Remove the imported week of "+sdl(b.dataset.rmw)+"? Logged workouts are kept."))return;var m=LS.get("wo_weeks",{})||{};delete m[b.dataset.rmw];LS.set("wo_weeks",m);location.reload();});
 window.__wk={BK:BK,OVR:OVR,PROG:PROG,QK:QK,swapHref:swapHref};
 var finBusy=false,ovAt=0,UNDO=null,UNDOPRE=null,QUIET=false;
