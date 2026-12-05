@@ -1109,8 +1109,9 @@ function nameOf(k){var S=S_(k);return S?S.name:"Rest";}
 function doOf(k){var d=LS.get("wo_do",{});return d&&typeof d=="object"&&typeof d[k]=="string"&&SESS[d[k]]?d[k]:null;}
 function doLab(k){if(!doOf(k))return "";var b=baseSid(k);return b&&SESS[b]?SESS[b].name:"";}
 function dayLock(k){if(logs().some(function(e){return e&&e.date==k&&e.type!="extra";}))return dn3(k)+" is already logged.";if(started(k))return dn3(k)+" already has sets ticked.";return "";}
-function moveTargetWhy(k,t){if(t==k)return "This is the day it is on.";if(t<today)return "That day is over.";if(t<SD||t<=LEGACY_END||!baseSid(t))return "No plan that day.";var w=dayLock(t);if(w)return w.replace(/\.$/,"");
- if(k<today){var o=LS.get("wo_plan",{})||{},S=S_(t);if(S&&!S.rest&&o[t]!="Rest")return "That would put "+S.name+" on a day that is over.";}return "";}
+// pc-v84: any day of a week that is not over can swap with any other day of it, past days included (James, 5 Dec);
+// only a day that is logged or has ticked sets stays put, because its log belongs to that date.
+function moveTargetWhy(k,t){if(t==k)return "This is the day it is on.";if(wkDays(t)[6]<today)return "That week is over.";if(t<SD||t<=LEGACY_END||!baseSid(t))return "No plan that day.";var w=dayLock(t);if(w)return w.replace(/\.$/,"");return "";}
 function dayMenu(k){var out=[];if(k<SD||k<=LEGACY_END)return out;var b=baseSid(k),S=b&&SESS[b];if(!S)return out;var o=LS.get("wo_plan",{})||{},isRest=o[k]=="Rest",lk=dayLock(k);if(lk)return out;
  if(isRest)out.push("back");else{if(!S.rest&&!doOf(k))out.push("rest");if(!doOf(k)&&wkDays(k).some(function(t){return !moveTargetWhy(k,t);}))out.push("move");
   if(!doOf(k)&&doList(k).length)out.push("do");if(doOf(k))out.push("undo");if(altOn(k)&&bkOf(k))out.push("unbk");}
@@ -1140,7 +1141,7 @@ function dmOpen(v,k,t){DMK=k;var S=S_(k),h="",menu=dayMenu(k),btn=function(a1,tx
   if(menu.indexOf("unbk")>=0){var b1=baseSid(k);h+=btn("unbk","Back to "+(b1&&SESS[b1]?esc(SESS[b1].name):"plan"));}
   if(menu.indexOf("undo")>=0)h+=btn("undo","Back to "+esc(doLab(k)));
   if(!h)h='<p class="swd">'+esc(dayLock(k)||"Nothing to change on this day.")+'</p>';}
- else if(v=="move"){$("dm_t").textContent="Move "+nameOf(k)+" to…";$("dm_d").textContent="Pick a day. Days that are over or already done can't be used.";
+ else if(v=="move"){$("dm_t").textContent="Move "+nameOf(k)+" to…";$("dm_d").textContent="Pick a day. Days already logged or started can't be used.";
   wkDays(k).forEach(function(d){var why=moveTargetWhy(k,d),dd=pd(d),S2=S_(d);h+='<button type="button" class="dmrow" data-dm="to" data-t="'+d+'"'+(why?' disabled':'')+'><span class="wd">'+dd.toLocaleDateString("en-GB",{weekday:"short"})+'<b>'+dd.getDate()+'</b></span><span class="wn">'+esc(S2?S2.name:"–")+'<small>'+esc(why||(S2&&S2.rest?"Rest day":(S2&&S2.tot>0?(S2.est?"≈ ":"")+Math.round(S2.tot/60)+" min":"")))+'</small></span></button>';});}
  else if(v=="swap"){$("dm_t").textContent="Swap with "+nameOf(t)+"?";$("dm_d").textContent=nameOf(k)+" goes to "+dn3(t)+". "+nameOf(t)+" goes to "+dn3(k)+".";h=btn("swap","Swap "+dn3(k)+" and "+dn3(t),"",' data-t="'+t+'"')+btn("move","Pick another day");}
  else if(v=="do"){$("dm_t").textContent="Do a different session"+(k==today?" today":" on "+dn3(k));$("dm_d").textContent="Pick the backup or another session from this week. The plan itself stays as it is.";
@@ -1168,15 +1169,15 @@ var WSW=false,wsx=0,wsy=0;
 var DR=null,DRT=450;
 function drRows(){return [].slice.call(document.querySelectorAll("#wlist .wrow"));}
 function drEnd(drop){var d=DR;if(!d)return;DR=null;clearTimeout(d.tm);clearInterval(d.iv);document.body.classList.remove("wdrag");
- if(d.on){WSW=true;setTimeout(function(){WSW=false;},400);}
+ if(d.on||d.shown){WSW=true;setTimeout(function(){WSW=false;},400);}
  drRows().forEach(function(r){r.classList.remove("drg","dok","dno","dhot");r.style.transform="";});
  if(drop&&d.on&&d.t)doMove(d.k,d.t);}
 function drPos(){var d=DR;if(!d||!d.on)return;d.row.style.transform="translateY("+(d.y-d.y0+scrollY-d.s0)+"px)";var hot=null;
  drRows().forEach(function(r){if(r===d.row)return;var b=r.getBoundingClientRect();if(d.y>=b.top&&d.y<=b.bottom)hot=r;});
  d.t=hot&&hot.classList.contains("dok")?hot.dataset.d:null;drRows().forEach(function(r){r.classList.toggle("dhot",!!d.t&&r===hot);});}
-$("wlist").addEventListener("pointerdown",function(e){drEnd(false);if(e.button>0)return;var mb=e.target.closest(".wmain"),row=mb&&mb.closest(".wrow");if(!row)return;var k=row.dataset.d;if(dayMenu(k).indexOf("move")<0)return;
- DR={k:k,row:row,x0:e.clientX,y0:e.clientY,y:e.clientY,s0:scrollY,on:false,t:null};
- DR.tm=setTimeout(function(){var d=DR;if(!d)return;d.on=true;document.body.classList.add("wdrag");row.classList.add("drg");hap();
+$("wlist").addEventListener("pointerdown",function(e){drEnd(false);if(e.button>0)return;var mb=e.target.closest(".wmain"),row=mb&&mb.closest(".wrow");if(!row)return;var k=row.dataset.d,mv=dayMenu(k).indexOf("move")>=0,lk=!mv&&dayLock(k);if(!mv&&!lk)return;
+ DR={k:k,row:row,x0:e.clientX,y0:e.clientY,y:e.clientY,s0:scrollY,on:false,t:null,lock:lk};
+ DR.tm=setTimeout(function(){var d=DR;if(!d)return;if(d.lock){d.shown=true;toast(d.lock+" It stays on its day.");return;}d.on=true;document.body.classList.add("wdrag");row.classList.add("drg");hap();
   drRows().forEach(function(r){if(r!==row)r.classList.add(moveTargetWhy(k,r.dataset.d)?"dno":"dok");});
   d.iv=setInterval(function(){if(!DR||!DR.on)return;var tb=$("tabbar"),bot=tb&&tb.offsetParent?tb.getBoundingClientRect().top:innerHeight,v=DR.y<70?-8:DR.y>bot-36?8:0;if(v){scrollBy(0,v);drPos();}},16);},DRT);});
 document.addEventListener("pointermove",function(e){var d=DR;if(!d)return;if(!d.on){if(Math.abs(e.clientX-d.x0)>10||Math.abs(e.clientY-d.y0)>10)drEnd(false);return;}d.y=e.clientY;drPos();});

@@ -22,7 +22,7 @@ with sync_playwright() as pw:
     ok("the menu offers Move, Rest and (pc-v81, any day) Do a different session",p.locator('#dms [data-dm="move"]').count()==1 and p.locator('#dms [data-dm="rest"]').count()==1 and p.locator('#dms [data-dm="do"]').count()==1)
     p.click('#dms [data-dm="move"]');p.wait_for_timeout(250)
     st=p.evaluate("()=>[].map.call(document.querySelectorAll('#dms .dmrow'),function(b){return [b.dataset.t,b.disabled,b.querySelector('small').textContent]})")
-    ok("the 7 day picker: past days and the day itself are disabled with a reason, today and later days can be chosen",len(st)==7 and [s[1] for s in st]==[True,True,True,False,True,False,False] and st[4][2]=="This is the day it is on." and st[0][2]=="That day is over.",st)
+    ok("the 7 day picker (pc-v84): only the day itself is disabled; past days of this week can be chosen too",len(st)==7 and [s[1] for s in st]==[False,False,False,False,True,False,False] and st[4][2]=="This is the day it is on.",st)
     p.click(f'#dms [data-t="{SAT}"]');p.wait_for_timeout(250)
     ok("onto a day that has a session it asks: Swap with …?","Swap with Bell Circuit + Gentle Hills 5K?" in p.locator("#dm_t").inner_text() and p.locator('#dms [data-dm="swap"]').count()==1)
     p.click('#dms [data-dm="swap"]');p.wait_for_timeout(350)
@@ -57,11 +57,11 @@ with sync_playwright() as pw:
     c,p=week(b,THU,{"wo_log":L})
     ok("a logged day has no menu",p.locator(f'.wmore.z').count()>=1 and p.locator(f'.wmore[data-wm="{TUE}"]').count()==0)
     menu(p,FRI);p.click('#dms [data-dm="move"]');p.wait_for_timeout(250)
-    ok("a logged day is a disabled target with the reason",p.evaluate("()=>{var b=document.querySelector('#dms [data-t=\"%s\"]');return b.disabled&&b.querySelector('small').textContent.indexOf('That day is over')>=0}"%TUE));c.close()
-    # past, unlogged day: can be moved onto a rest day but not onto a session
+    ok("a logged day is a disabled target with the reason",p.evaluate("()=>{var b=document.querySelector('#dms [data-t=\"%s\"]');return b.disabled&&b.querySelector('small').textContent.indexOf('already logged')>=0}"%TUE));c.close()
+    # past, unlogged day (pc-v84): can go onto a rest day or swap with a session
     c,p=week(b,THU);menu(p,TUE);p.click('#dms [data-dm="move"]');p.wait_for_timeout(250)
     st=p.evaluate("()=>[].map.call(document.querySelectorAll('#dms .dmrow'),function(b){return [b.dataset.t,b.disabled,b.querySelector('small').textContent]})")
-    ok("a missed session can go to a rest day later in the week but not onto another session (it would land on a day that is over)",st[3][1]==False and st[5][1]==True and "day that is over" in st[5][2],st)
+    ok("a missed session can go to a rest day or onto another session later in the week",st[3][1]==False and st[5][1]==False,st)
     p.click(f'#dms [data-t="{THU}"]');p.wait_for_timeout(350);ok("it lands on today and today's rest slot goes to Tue",row(p,THU)=="Tempo Triple" and row(p,TUE)=="Recovery · Legs + Spine Reset");c.close()
     # Do a different session today
     c,p=tabs_app(b,FRI,PLAN)
