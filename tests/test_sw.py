@@ -6,7 +6,7 @@ with sync_playwright() as pw:
     c=b.new_context(); p=c.new_page(); errs=[]; p.on("pageerror",lambda e:errs.append(str(e)))
     p.goto("http://localhost:8765/index.html"); p.wait_for_function("navigator.serviceWorker.controller!==null",timeout=15000)
     print("SW controlling:",True)
-    c.set_offline(True); p.reload(); print("offline load ok:", 'pc-v82' in p.content())
+    c.set_offline(True); p.reload(); print("offline load ok:", 'pc-v83' in p.content())
     c.set_offline(False)
     orig=open("sw.js").read(); assert orig.startswith('var V="pc-v'), "sw.js is not a clean pc-vNN file: "+orig[:30]
     try:

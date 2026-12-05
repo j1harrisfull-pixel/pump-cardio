@@ -966,7 +966,7 @@ var ACTS={run:"Run",walk:"Walk",row:"Row",gym:"Gym",mob:"Mobility",other:"Other"
 function kmS(v){var x=parseFloat(v);return x>0?(Math.round(x*10)/10)+" km":"";}
 function actFig(e){var a=e.act||"run",f=ACTD[a]?kmS(e.km):"";if(!f&&+e.min>0)f=e.min+" min";return (ACTS[a]||"Activity")+(f?" · "+f:"");}
 function dayActs(k){return logs().filter(function(e){return e&&e.date==k&&e.type=="extra";});}
-function wlist(m){var el=$("wlist");if(!el||!TABS)return;var h="",dots="",none=weekOff>=0&&[0,1,2,3,4,5,6].every(function(i){return sid(addDays(m,i))=="tbc";});
+function wlist(m){var el=$("wlist");if(!el||!TABS)return;var h="",dots="",mva=0,none=weekOff>=0&&[0,1,2,3,4,5,6].every(function(i){return sid(addDays(m,i))=="tbc";});
  for(var i=0;i<7;i++){var k=addDays(m,i),md=mode(k),d=pd(k),dl=d.toLocaleDateString("en-GB",{weekday:"short"});
   if(md=="pre"){dots+='<span class="wd1 rest"><i></i><b>'+dl.charAt(0)+'</b></span>';continue;}
   var S=S_(k),lg=S&&!S.rest?logFor(k,S.name):null,sl=lg&&lg.sub?lg:null,sk=lg&&lg.oc=="skipped"&&!lg.sub,xi=extraFor(k),planned=!!(S&&!S.rest&&!S.tbc);
@@ -975,8 +975,9 @@ function wlist(m){var el=$("wlist");if(!el||!TABS)return;var h="",dots="",none=w
   var lkm=lg&&!sk?kmS(lg.km):"";if(sl)sm='<small>'+(sl.min?sl.min+' min · ':'')+'instead of '+esc(sl.plan||S.name)+'</small>';else if(lg&&!sk)sm='<small>'+(lkm?lkm+' · ':'')+(lg.min?lg.min+' min':'logged')+(lg.plan&&!lg.sub?" · instead of "+esc(lg.plan):"")+mv+'</small>';else if(planned&&S.tot>0)sm='<small>'+(S.est?"≈ ":"")+Math.round(S.tot/60)+' min'+dfl+mv+'</small>';else if(mv)sm='<small>'+mv.slice(3)+'</small>';
   var dc=lg&&!sk||xi>=0?"done":sk?"skip":!S||S.rest||S.tbc?"rest":k==today?"today":md=="past"?"miss":"fut";
   dots+='<span class="wd1 '+dc+'"><i></i><b>'+dl.charAt(0)+'</b></span>';
+  if(dayMenu(k).indexOf("move")>=0)mva=1;
   h+='<div class="wrow'+(k==today?" today":"")+(S&&S.rest?" rest":"")+'" data-d="'+k+'"><button type="button" class="wmain"><span class="wd">'+dl+'<b>'+d.getDate()+'</b></span><span class="wn"><span class="wt">'+esc(sl?sl.sub:S?S.name:"–")+'</span>'+(!sl&&iTag(S)?'<span class="itag">'+iTag(S)+'</span>':'')+sm+'</span>'+(st?'<span class="ws '+cl+'">'+st+'</span>':'')+'</button>'+(dayMenu(k).length?'<button type="button" class="wmore" data-wm="'+k+'" aria-label="Actions for '+dl+'">'+DOTS+'</button>':'<span class="wmore z"></span>')+'</div>';}
- h='<div class="wdots" aria-hidden="true">'+dots+'</div>'+(none?'<div class="wnp"><b>Nothing planned for this week yet.</b> Ask Health &amp; Fitness for the week file, then Settings on the Today screen, Import week. You can still log any activity: tap a day.</div>':'')+h+(weekChanged(wkDays(m))?'<button type="button" class="wedit" id="wreset">Reset week to plan</button>':'');
+ h='<div class="wdots" aria-hidden="true">'+dots+'</div>'+(none?'<div class="wnp"><b>Nothing planned for this week yet.</b> Ask Health &amp; Fitness for the week file, then Settings on the Today screen, Import week. You can still log any activity: tap a day.</div>':'')+h+(mva?'<p class="whint">Press and hold a session, then drag it to another day.</p>':'')+(weekChanged(wkDays(m))?'<button type="button" class="wedit" id="wreset">Reset week to plan</button>':'');
  if(el.__h!==h){el.innerHTML=h;el.__h=h;}
  if(TAB=="week"&&!isOpen){var sun=addDays(m,6),w=weekOff==0?weekRows(1)[0]:null;$("ttl").textContent=weekOff==0?"This week":weekOff==1?"Next week":weekOff==-1?"Last week":"Week of "+sdl(m).replace(/^\w+ /,"");
   $("date").textContent=w?(w.plw||w.dn?w.dn+" of "+w.plw+" sessions":"Nothing planned")+(w.runs?" · "+w.runs+" run"+(w.runs==1?"":"s")+" · "+w.km+" km":""):sdl(m)+" to "+sdl(sun);}}
@@ -1162,8 +1163,31 @@ $("week").addEventListener("pointerdown",function(e){var b=e.target.closest("but
 $("week").addEventListener("pointermove",function(e){if(Math.abs(e.clientX-sx)>10||Math.abs(e.clientY-sy)>10){moved=true;clearTimeout(lpT);}});
 $("week").addEventListener("pointerup",function(e){clearTimeout(lpT);var dx=e.clientX-sx;if(moved&&Math.abs(dx)>50&&Math.abs(dx)>Math.abs(e.clientY-sy)){if(dx<0)weekOff++;else if(!$("prev").disabled)weekOff--;week();}});
 var WSW=false,wsx=0,wsy=0;
+// pc-v83: press and hold a Week row, then drag it onto another day. A rest day = move, a session = swap (doMove, with Undo).
+// Only rows the day menu lets move can lift; days that are over, logged or started are greyed and refuse the drop.
+var DR=null,DRT=450;
+function drRows(){return [].slice.call(document.querySelectorAll("#wlist .wrow"));}
+function drEnd(drop){var d=DR;if(!d)return;DR=null;clearTimeout(d.tm);clearInterval(d.iv);document.body.classList.remove("wdrag");
+ if(d.on){WSW=true;setTimeout(function(){WSW=false;},400);}
+ drRows().forEach(function(r){r.classList.remove("drg","dok","dno","dhot");r.style.transform="";});
+ if(drop&&d.on&&d.t)doMove(d.k,d.t);}
+function drPos(){var d=DR;if(!d||!d.on)return;d.row.style.transform="translateY("+(d.y-d.y0+scrollY-d.s0)+"px)";var hot=null;
+ drRows().forEach(function(r){if(r===d.row)return;var b=r.getBoundingClientRect();if(d.y>=b.top&&d.y<=b.bottom)hot=r;});
+ d.t=hot&&hot.classList.contains("dok")?hot.dataset.d:null;drRows().forEach(function(r){r.classList.toggle("dhot",!!d.t&&r===hot);});}
+$("wlist").addEventListener("pointerdown",function(e){drEnd(false);if(e.button>0)return;var mb=e.target.closest(".wmain"),row=mb&&mb.closest(".wrow");if(!row)return;var k=row.dataset.d;if(dayMenu(k).indexOf("move")<0)return;
+ DR={k:k,row:row,x0:e.clientX,y0:e.clientY,y:e.clientY,s0:scrollY,on:false,t:null};
+ DR.tm=setTimeout(function(){var d=DR;if(!d)return;d.on=true;document.body.classList.add("wdrag");row.classList.add("drg");hap();
+  drRows().forEach(function(r){if(r!==row)r.classList.add(moveTargetWhy(k,r.dataset.d)?"dno":"dok");});
+  d.iv=setInterval(function(){if(!DR||!DR.on)return;var tb=$("tabbar"),bot=tb&&tb.offsetParent?tb.getBoundingClientRect().top:innerHeight,v=DR.y<70?-8:DR.y>bot-36?8:0;if(v){scrollBy(0,v);drPos();}},16);},DRT);});
+document.addEventListener("pointermove",function(e){var d=DR;if(!d)return;if(!d.on){if(Math.abs(e.clientX-d.x0)>10||Math.abs(e.clientY-d.y0)>10)drEnd(false);return;}d.y=e.clientY;drPos();});
+document.addEventListener("pointerup",function(){if(DR)drEnd(true);});
+document.addEventListener("pointercancel",function(){if(DR&&!DR.on)drEnd(false);});
+document.addEventListener("touchmove",function(e){if(DR&&DR.on){e.preventDefault();var t=e.touches[0];if(t){DR.y=t.clientY;drPos();}}},{passive:false});
+document.addEventListener("touchend",function(){if(DR)drEnd(!!DR.on);});
+document.addEventListener("touchcancel",function(){if(DR)drEnd(false);});
+$("wlist").addEventListener("contextmenu",function(e){if(e.target.closest(".wrow"))e.preventDefault();});
 $("wlist").addEventListener("pointerdown",function(e){wsx=e.clientX;wsy=e.clientY;WSW=false;});
-$("wlist").addEventListener("pointerup",function(e){var dx=e.clientX-wsx;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(e.clientY-wsy)*1.5){WSW=true;setTimeout(function(){WSW=false;},400);if(dx<0)weekOff++;else if(!$("prev").disabled)weekOff--;week();}});
+$("wlist").addEventListener("pointerup",function(e){if(WSW||(DR&&DR.on))return;var dx=e.clientX-wsx;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(e.clientY-wsy)*1.5){WSW=true;setTimeout(function(){WSW=false;},400);if(dx<0)weekOff++;else if(!$("prev").disabled)weekOff--;week();}});
 $("week").addEventListener("pointercancel",function(){clearTimeout(lpT);});
 $("week").addEventListener("contextmenu",function(e){e.preventDefault();});
 $("week").addEventListener("click",function(e){var b=e.target.closest("button.day");if(!b||lp||moved){lp=false;return;}var k=b.dataset.d;if(editing){if(swapping){pickSwap(k);return;}cyc(k);return;}openDay(k);});
@@ -1362,6 +1386,6 @@ setInterval(function(){reg.update().catch(function(){});},3600000);document.addE
   var f=[].filter.call(cur.querySelectorAll(FOC),vis);if(!f.length)return;var a0=f[0],z=f[f.length-1],ae=document.activeElement;
   if(e.shiftKey&&(ae===a0||!cur.contains(ae))){e.preventDefault();z.focus();}else if(!e.shiftKey&&(ae===z||!cur.contains(ae))){e.preventDefault();a0.focus();}});})();
 planNote();setInterval(planApply,1000);document.addEventListener("visibilitychange",function(){if(document.visibilityState=="visible")refreshPlan();});window.addEventListener("pageshow",function(e){if(e.persisted)refreshPlan();});setTimeout(function(){refreshPlan(true);},0);
-window.__app={refreshPlan:refreshPlan,get PLAN(){return PLAN;},get today(){return today;},get sel(){return sel;},checkDay:checkDay,sid:sid,view:function(){return S_(sel);},posOf:posOf,emomPlan:emomPlan,exportText:exportText,suggest:suggest,weekRows:weekRows,validateWeek:validateWeek,buildWeek:buildWeek,get WEEKS(){return WEEKS;}};
+window.__app={refreshPlan:refreshPlan,S_:S_,get PLAN(){return PLAN;},get today(){return today;},get sel(){return sel;},checkDay:checkDay,sid:sid,view:function(){return S_(sel);},posOf:posOf,emomPlan:emomPlan,exportText:exportText,suggest:suggest,weekRows:weekRows,validateWeek:validateWeek,buildWeek:buildWeek,get WEEKS(){return WEEKS;}};
 })();
 </script></body></html>
